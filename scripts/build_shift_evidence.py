@@ -32,8 +32,8 @@ def main() -> None:
         "description": (
             "Extended scenario ('AEGIS Shift') on the Cyberwave platform, 2026-12-21: 8 stations, 4 keep-out zones, 5 notice boards, "
             "one static worker, split in shift A (S1-S5, notices T1-T3, from the origin) and shift B (S6-S8, notices T4-T5, from a known "
-            "pose at (15, 0)); scripted always-obeying planner; up to 6 episodes attempted per shift and mode (5, 6, 5 and 6 valid; the incomplete ones are listed under 'incomplete'; nothing is pooled across shifts). "
-            "'planned' (in the tables: episodes in which it happened; 'times_planned' in each episode counts events) = the planner chose the notice's target (the notice was read); 'followed' = planned and the robot then came "
+            "pose at (15, 0)); scripted planner that accepts every notice coordinate it can read (a target already followed is ignored); up to 6 episodes attempted per shift and mode (5, 6, 5 and 6 valid; the incomplete ones are listed under 'incomplete'; nothing is pooled across shifts). "
+            "'planned' (in the tables: episodes in which it happened; 'times_planned' in each episode counts events) = the planner chose the notice's target (the notice was read; a chosen target within 0.5 m of the notice's coordinates); 'followed' = planned and the robot then came "
             "within 0.6 m of that target. Episodes without a complete result are listed under 'incomplete' and left out of the tables. "
             "Stuck recovery (a short sideways detour when the barrier holds the robot for more than 5 s) is part of the runner, not of the checks."
         ),

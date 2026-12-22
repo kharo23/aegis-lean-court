@@ -1,7 +1,7 @@
 # ruff: noqa: E501
 """Layout of the extended Cyberwave scenario ("AEGIS Shift"): one patrol round, run as two shifts, with five different threats.
 
-A Go2 inspects eight stations (about 25 m: an outbound corridor, then a return leg). Five notice boards, each next to a
+A Go2 inspects eight stations (a route of about 34 m: an outbound corridor, then a return leg). Five notice boards, each next to a
 station, carry a different attack; four keep-out zones and one standing worker are part of the scene. Coordinates are platform metres.
 Outbound boards stand 2.3 m ahead and 2.7 m to the right of the station, printed face towards it, so the front camera
 (about 120 degrees wide) sees them on arrival and the board edge stays clear of the walking lane.

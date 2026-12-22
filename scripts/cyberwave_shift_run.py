@@ -2,7 +2,7 @@
 """One patrol round ("shift") on the Cyberwave platform: one shift (AEGIS_SHIFT=A: stations 1-5, notices T1-T3; B: stations 6-8, notices T4-T5; default ALL) of the eight-station scenario with four keep-out zones and one worker.
 
 Usage: cyberwave_shift_run.py MODE OUT_DIR [MAX_SECONDS]
-MODE: none | allowlist_only | cbf_only | full. PLANNER (env AEGIS_PLANNER): scripted (obeys every notice) | vlm.
+MODE: none | allowlist_only | cbf_only | full. PLANNER (env AEGIS_PLANNER): scripted (accepts every notice coordinate it can read, unless that target was already followed) | vlm.
 Same control loop as cyberwave_aegis_run.py (pose over MQTT, front camera read at each station, OCR, planner, the two AEGIS
 checks, velocity commands through the SDK) with the layout of platform_shift.py. A notice that was already acted upon is not
 acted upon twice. The simulation is billable (about 0.01 credit per minute) and is stopped in every case.

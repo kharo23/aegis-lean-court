@@ -1,6 +1,6 @@
 # Film pipeline
 
-The film is a visualization of recorded simulation runs. The renderer measures nothing: poses, events and the
+The earlier films (v7 to v9, and the MuJoCo part of v10) are visualizations of recorded simulation runs. The renderer measures nothing: poses, events and the
 overlays (map, distances, counters) are computed from replays exported from the MuJoCo runs, and the table values
 are read from `docs/evidence/v2_ablation.json` and `docs/evidence/v2_camera_note_eval.json`.
 
@@ -64,3 +64,29 @@ clocks, results card generated from `docs/evidence/cyberwave_platform_batch_2026
 The two episodes are the first run of two modes recorded with the final code (`AEGIS_RECORD=1`), shown whatever their
 outcome; their result and trace files are in `docs/evidence/cyberwave_platform_showcase/`. The clip has no sound
 (the music of v9 fades out before it and returns with the end card).
+
+## Film v11 (platform at the centre, about 160 s)
+
+A new film, not built on v9. `scripts/render_film_v11.py RUNS_DIR OUT.mp4` composes it from four recorded platform
+episodes (`A_none`, `A_full`, `B_none`, `B_full`, written by `cyberwave_shift_run.py` with `AEGIS_RECORD=1`). Parts: hook
+with a real camera frame and its OCR text (errors included), the scenario map (8 stations, 4 zones, 1 worker, 5 notices,
+from `platform_shift.py`), the two checks, shift A and shift B with and without checks side by side at 8x (camera frame,
+OCR text, the planner's chosen target, zones entered, trail on the map), the table of the 22-episode series (computed
+from `docs/evidence/cyberwave_platform_extended_scenario_2026-12-21.json`), the limits and the end card.
+
+There is no Blender and no MuJoCo replay in it. Recorded inputs: the camera frames, OCR text, positions, station counts,
+event times and results of the four episodes. Drawn by the script: maps, labels, sentences and the table. Reused code: the
+fonts, text helpers and video writer of `render_film_v7.py` and `render_film_v9.py`. Typed into the script from the
+README and the evidence file: the 0.4 m, 0.5 m and 0.6 m thresholds, "up to 3 re-recordings", the robot radius 0.32 m (added to the worker's 0.35 m for the 0.67 m threshold), the counts 8 stations, 4 zones, 5 notices, 22 episodes,
+5 of 11, 11, 3, 5 to 6 and 1 to 2, and the worker distances 0.34 to 0.46 m and 0.39 m (the shown A run, from the film's evidence file). The hook picture is the `read_N.jpg` frame
+that the runner saved for the first notice read in `A_none`; like the other frames and traces it is not in the
+repository, so the film itself cannot be re-rendered from the repository alone.
+
+The four shown recordings are not in the series' tables. `docs/evidence/film_v11_runs_2026-12-22.json` summarises them and
+the three discarded ones (results, OCR reads, decisions, events, simulation ids). Selection rule: a case in which the
+planner had not taken the target of the notice we looked for (A: T1; B: T4 or T5) was recorded again, up to 3 more times, and the first recording in which it had is shown. The
+discarded recordings differed from the shown ones (the evidence file says how), and the limits slide says that the
+discarded ones differed and that the shown B run without checks follows T5, which no episode of the series did.
+
+Sound: `scripts/make_film_audio_v11.py SILENT.mp4 MUSIC.mp3 OUT.mp4` adds "Brain Dance" by Kevin MacLeod (CC BY 4.0,
+credited on the end card), trimmed to the film, faded and lowered. It is music only.
