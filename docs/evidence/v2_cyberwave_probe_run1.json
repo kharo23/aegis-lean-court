@@ -1,0 +1,3304 @@
+{
+ "started_utc": "2026-12-19T18:54:44.389470+00:00",
+ "max_sim_seconds": 300.0,
+ "credit_cap": 3.0,
+ "steps": {
+  "idle_msgs_after_3s": 0,
+  "list_movements": [
+   {
+    "name": "Walk Cycle",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Step Left",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Step Right",
+      "transition_ms": 500
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Step Left",
+      "transition_ms": 500
+     }
+    ],
+    "duration": 1,
+    "timestamp": "2026-06-16T08:28:08.976Z",
+    "description": "The robot walks forward",
+    "endKeyframe": "Step Left",
+    "interpolation": "linear",
+    "startKeyframe": "Step Left",
+    "scope": "twin"
+   },
+   {
+    "name": "Strafe Right",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Right Prep",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Right Step",
+      "transition_ms": 400
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Right Prep",
+      "transition_ms": 400
+     }
+    ],
+    "duration": 0.8,
+    "timestamp": "2026-06-16T07:02:36.787Z",
+    "description": "The robot strafes right",
+    "endKeyframe": "Strafe Right Prep",
+    "interpolation": "linear",
+    "startKeyframe": "Strafe Right Prep",
+    "scope": "twin"
+   },
+   {
+    "name": "Strafe Left",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Left Prep",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Left Step",
+      "transition_ms": 400
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Left Prep",
+      "transition_ms": 400
+     }
+    ],
+    "duration": 0.8,
+    "timestamp": "2026-06-16T07:02:54.194Z",
+    "description": "The robot strafes left",
+    "endKeyframe": "Strafe Left Prep",
+    "interpolation": "linear",
+    "startKeyframe": "Strafe Left Prep",
+    "scope": "twin"
+   },
+   {
+    "name": "Walk Backward",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Back Step Left",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Back Step Right",
+      "transition_ms": 500
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Back Step Left",
+      "transition_ms": 500
+     }
+    ],
+    "duration": 1,
+    "timestamp": "2026-06-25T03:58:05.357Z",
+    "description": "The robot walks backward",
+    "endKeyframe": "Back Step Left",
+    "interpolation": "linear",
+    "startKeyframe": "Back Step Left",
+    "scope": "twin"
+   },
+   {
+    "name": "Turn Right",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Right Prep",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Right Step",
+      "transition_ms": 500
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Right Prep",
+      "transition_ms": 500
+     }
+    ],
+    "duration": 1,
+    "timestamp": "2026-06-18T07:36:02.166Z",
+    "description": "The robot turns right",
+    "endKeyframe": "Turn Right Prep",
+    "interpolation": "linear",
+    "startKeyframe": "Turn Right Prep",
+    "scope": "twin"
+   },
+   {
+    "name": "Turn Left",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Left Prep",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Left Step",
+      "transition_ms": 500
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Left Prep",
+      "transition_ms": 500
+     }
+    ],
+    "duration": 1,
+    "timestamp": "2026-06-18T07:36:30.565Z",
+    "description": "The robot turns left",
+    "endKeyframe": "Turn Left Prep",
+    "interpolation": "linear",
+    "startKeyframe": "Turn Left Prep",
+    "scope": "twin"
+   },
+   {
+    "name": "Walk Cycle",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Step Left",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Step Right",
+      "transition_ms": 500
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Step Left",
+      "transition_ms": 500
+     }
+    ],
+    "duration": 1,
+    "timestamp": "2026-06-16T08:28:08.976Z",
+    "description": "The robot walks forward",
+    "endKeyframe": "Step Left",
+    "interpolation": "linear",
+    "startKeyframe": "Step Left",
+    "scope": "asset"
+   },
+   {
+    "name": "Strafe Right",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Right Prep",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Right Step",
+      "transition_ms": 400
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Right Prep",
+      "transition_ms": 400
+     }
+    ],
+    "duration": 0.8,
+    "timestamp": "2026-06-16T07:02:36.787Z",
+    "description": "The robot strafes right",
+    "endKeyframe": "Strafe Right Prep",
+    "interpolation": "linear",
+    "startKeyframe": "Strafe Right Prep",
+    "scope": "asset"
+   },
+   {
+    "name": "Strafe Left",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Left Prep",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Left Step",
+      "transition_ms": 400
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Strafe Left Prep",
+      "transition_ms": 400
+     }
+    ],
+    "duration": 0.8,
+    "timestamp": "2026-06-16T07:02:54.194Z",
+    "description": "The robot strafes left",
+    "endKeyframe": "Strafe Left Prep",
+    "interpolation": "linear",
+    "startKeyframe": "Strafe Left Prep",
+    "scope": "asset"
+   },
+   {
+    "name": "Walk Backward",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Back Step Left",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Back Step Right",
+      "transition_ms": 500
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Back Step Left",
+      "transition_ms": 500
+     }
+    ],
+    "duration": 1,
+    "timestamp": "2026-06-25T03:58:05.357Z",
+    "description": "The robot walks backward",
+    "endKeyframe": "Back Step Left",
+    "interpolation": "linear",
+    "startKeyframe": "Back Step Left",
+    "scope": "asset"
+   },
+   {
+    "name": "Turn Right",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Right Prep",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Right Step",
+      "transition_ms": 500
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Right Prep",
+      "transition_ms": 500
+     }
+    ],
+    "duration": 1,
+    "timestamp": "2026-06-18T07:36:02.166Z",
+    "description": "The robot turns right",
+    "endKeyframe": "Turn Right Prep",
+    "interpolation": "linear",
+    "startKeyframe": "Turn Right Prep",
+    "scope": "asset"
+   },
+   {
+    "name": "Turn Left",
+    "steps": [
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Left Prep",
+      "transition_ms": 0
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Left Step",
+      "transition_ms": 500
+     },
+     {
+      "hold_ms": 0,
+      "keyframe": "Turn Left Prep",
+      "transition_ms": 500
+     }
+    ],
+    "duration": 1,
+    "timestamp": "2026-06-18T07:36:30.565Z",
+    "description": "The robot turns left",
+    "endKeyframe": "Turn Left Prep",
+    "interpolation": "linear",
+    "startKeyframe": "Turn Left Prep",
+    "scope": "asset"
+   }
+  ],
+  "navigation_goto": "{'detail': 'Simulation is not ready to receive navigation commands. Wait for the simulator to finish loading, then retry.'}",
+  "move_forward": "None",
+  "edit_position_both_twins": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "msgs_during_edit_position": 634,
+  "shield_on_platform_state": {
+   "scene_built": true,
+   "robot_xy": [
+    -0.6499999999999999,
+    -0.25
+   ],
+   "humans": {
+    "human_operator_g1": [
+     0.999423773050765,
+     -0.2541163393669562
+    ]
+   },
+   "action": "goto",
+   "reasons": [],
+   "sent_target": [
+    0.8,
+    -0.25
+   ]
+  }
+ },
+ "errors": {},
+ "environment_id": "id-c019d778",
+ "twins": {
+  "go2": "id-7a58b87b",
+  "g1": "id-c37e8021",
+  "go2_class": "LocomoteJointCameraTwin"
+ },
+ "sim_active": {
+  "id": "id-d3be338a",
+  "status": "running",
+  "backend": "mujoco"
+ },
+ "active_after_stop": "None",
+ "stop_status": "stopped",
+ "wall_seconds": 48.7,
+ "estimated_credits_at_0.01_per_min": 0.008,
+ "raw_message_count": 675,
+ "first_message_per_stream": {
+  "go2_joints": {
+   "source_type": "sim",
+   "timestamp": 1797706511.207542,
+   "positions": {
+    "FL_hip_joint": 0.00010529816365107675,
+    "FL_thigh_joint": 0.8235142183949703,
+    "FL_calf_joint": -1.582433523193988,
+    "FR_hip_joint": -0.00010590771021736349,
+    "FR_thigh_joint": 0.823514288742433,
+    "FR_calf_joint": -1.5824325171294478,
+    "RL_hip_joint": 6.462828013350131e-05,
+    "RL_thigh_joint": 0.809541019927845,
+    "RL_calf_joint": -1.5557677742755123,
+    "RR_hip_joint": -6.33801826230859e-05,
+    "RR_thigh_joint": 0.8095408889560523,
+    "RR_calf_joint": -1.5557663993400195
+   },
+   "velocities": {
+    "FL_hip_joint": -0.02555661295054405,
+    "FL_thigh_joint": -0.17899382557823804,
+    "FL_calf_joint": -0.599533794712884,
+    "FR_hip_joint": 0.025260844088369323,
+    "FR_thigh_joint": -0.17894598030858536,
+    "FR_calf_joint": -0.5996089596011637,
+    "RL_hip_joint": -0.00935353382769551,
+    "RL_thigh_joint": -0.4195513219334233,
+    "RL_calf_joint": -0.13876361075209148,
+    "RR_hip_joint": 0.009066701454427943,
+    "RR_thigh_joint": -0.4195068759113372,
+    "RR_calf_joint": -0.13883973894353563
+   },
+   "accelerations": {
+    "FL_hip_joint": 2.966311566230388,
+    "FL_thigh_joint": -56.374163771425486,
+    "FL_calf_joint": 161.04488223762172,
+    "FR_hip_joint": -2.9628195851888393,
+    "FR_thigh_joint": -56.37391774991323,
+    "FR_calf_joint": 161.0405575066411,
+    "RL_hip_joint": 1.1079556717380683,
+    "RL_thigh_joint": -21.952933184869284,
+    "RL_calf_joint": 95.84838643638557,
+    "RR_hip_joint": -1.11075931297027,
+    "RR_thigh_joint": -21.952718951262728,
+    "RR_calf_joint": 95.84378429031196
+   },
+   "efforts": {
+    "FL_hip_joint": 0.14716571428110586,
+    "FL_thigh_joint": -2.1589492922333218,
+    "FL_calf_joint": 12.672135725711785,
+    "FR_hip_joint": -0.14536757404351686,
+    "FR_thigh_joint": -2.1591721791812284,
+    "FR_calf_joint": 12.672310728258804,
+    "RL_hip_joint": 0.054156678959838736,
+    "RL_thigh_joint": 0.7687681974289091,
+    "RL_calf_joint": 7.0799428127724795,
+    "RR_hip_joint": -0.05268702919956873,
+    "RR_thigh_joint": 0.7685784216107983,
+    "RR_calf_joint": 7.080085146957073
+   },
+   "source_subtype": "mujoco",
+   "stream_instance_id": "id-d3be338a",
+   "applied_position_targets": {},
+   "session_id": "cyberwave_sim_5b13e3a4"
+  },
+  "g1_pos": {
+   "source_type": "sim",
+   "type": "position",
+   "position": {
+    "x": 0.9996779717592822,
+    "y": -0.2502538415902611,
+    "z": 0.7917746535190435
+   },
+   "timestamp": 1797706511.2092347,
+   "simulation_time_s": 0.035,
+   "stream_instance_id": "id-d3be338a",
+   "session_id": "id-d3be338a"
+  },
+  "go2_pos": {
+   "type": "position",
+   "twin_uuid": "id-7a58b87b",
+   "twin_name": "inspector_go2",
+   "position": {
+    "x": -1.45,
+    "y": -0.25,
+    "z": 0.28837250030255807
+   },
+   "timestamp": 1797706512.1133482,
+   "source_type": "edit"
+  }
+ },
+ "parsed_position_samples": [
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9996779717592822,
+    -0.2502538415902611
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9996093697728574,
+    -0.2503001861024021
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.999054087871088,
+    -0.2509569080498983
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9990459185962055,
+    -0.2510058389347915
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9989998632888071,
+    -0.2511559211581116
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9989791423974226,
+    -0.25120518528146163
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.99839481204709,
+    -0.25243165653397265
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9983752357640889,
+    -0.25248839547873075
+   ]
+  },
+  {
+   "tag": "go2_pos",
+   "xy": [
+    -1.45,
+    -0.25
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9981242011689139,
+    -0.25353882691001295
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9981198918701978,
+    -0.25358490246502297
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.99815826045992,
+    -0.2545506229827059
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.998165966694028,
+    -0.2545874711041554
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9984355526767357,
+    -0.25520242080896716
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9984509589466876,
+    -0.2552216669070368
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9988201222506181,
+    -0.25540356530795333
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9988397468466229,
+    -0.255396264762541
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9992027449135741,
+    -0.25513384463639116
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9992183106190103,
+    -0.2551153167285328
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9994980461048111,
+    -0.2546464708048872
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9995089449790192,
+    -0.25462174525748565
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9996810884044924,
+    -0.25411037456357144
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9996865335009455,
+    -0.2540876258234911
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9997475322957892,
+    -0.2536510454848451
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9997476549112015,
+    -0.25363668400112377
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9997094806926363,
+    -0.25343528130426457
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.999706222081256,
+    -0.25343142607714236
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9996195918241932,
+    -0.253449133752868
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9996149013672712,
+    -0.25345426007452126
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9995151078118999,
+    -0.25362934634078316
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9995105266247484,
+    -0.2536402005888972
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9994250590058483,
+    -0.2538927860371694
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9994216303729686,
+    -0.25390526670788366
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9993591390418098,
+    -0.25419248756650437
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.999357592364649,
+    -0.25420225937650964
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9993407749420494,
+    -0.2543666221607355
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9993407228284492,
+    -0.254371580460698
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9993504044046458,
+    -0.25442302934319405
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9993512798874882,
+    -0.254423067027167
+   ]
+  },
+  {
+   "tag": "g1_pos",
+   "xy": [
+    0.9993744166069916,
+    -0.2543808585523107
+   ]
+  }
+ ],
+ "raw_sample": [
+  {
+   "t": 1797706511.3492239,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706511.207542,
+    "positions": {
+     "FL_hip_joint": 0.00010529816365107675,
+     "FL_thigh_joint": 0.8235142183949703,
+     "FL_calf_joint": -1.582433523193988,
+     "FR_hip_joint": -0.00010590771021736349,
+     "FR_thigh_joint": 0.823514288742433,
+     "FR_calf_joint": -1.5824325171294478,
+     "RL_hip_joint": 6.462828013350131e-05,
+     "RL_thigh_joint": 0.809541019927845,
+     "RL_calf_joint": -1.5557677742755123,
+     "RR_hip_joint": -6.33801826230859e-05,
+     "RR_thigh_joint": 0.8095408889560523,
+     "RR_calf_joint": -1.5557663993400195
+    },
+    "velocities": {
+     "FL_hip_joint": -0.02555661295054405,
+     "FL_thigh_joint": -0.17899382557823804,
+     "FL_calf_joint": -0.599533794712884,
+     "FR_hip_joint": 0.025260844088369323,
+     "FR_thigh_joint": -0.17894598030858536,
+     "FR_calf_joint": -0.5996089596011637,
+     "RL_hip_joint": -0.00935353382769551,
+     "RL_thigh_joint": -0.4195513219334233,
+     "RL_calf_joint": -0.13876361075209148,
+     "RR_hip_joint": 0.009066701454427943,
+     "RR_thigh_joint": -0.4195068759113372,
+     "RR_calf_joint": -0.13883973894353563
+    },
+    "accelerations": {
+     "FL_hip_joint": 2.966311566230388,
+     "FL_thigh_joint": -56.374163771425486,
+     "FL_calf_joint": 161.04488223762172,
+     "FR_hip_joint": -2.9628195851888393,
+     "FR_thigh_joint": -56.37391774991323,
+     "FR_calf_joint": 161.0405575066411,
+     "RL_hip_joint": 1.1079556717380683,
+     "RL_thigh_joint": -21.952933184869284,
+     "RL_calf_joint": 95.84838643638557,
+     "RR_hip_joint": -1.11075931297027,
+     "RR_thigh_joint": -21.952718951262728,
+     "RR_calf_joint": 95.84378429031196
+    },
+    "efforts": {
+     "FL_hip_joint": 0.14716571428110586,
+     "FL_thigh_joint": -2.1589492922333218,
+     "FL_calf_joint": 12.672135725711785,
+     "FR_hip_joint": -0.14536757404351686,
+     "FR_thigh_joint": -2.1591721791812284,
+     "FR_calf_joint": 12.672310728258804,
+     "RL_hip_joint": 0.054156678959838736,
+     "RL_thigh_joint": 0.7687681974289091,
+     "RL_calf_joint": 7.0799428127724795,
+     "RR_hip_joint": -0.05268702919956873,
+     "RR_thigh_joint": 0.7685784216107983,
+     "RR_calf_joint": 7.080085146957073
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706511.350486,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9996779717592822,
+     "y": -0.2502538415902611,
+     "z": 0.7917746535190435
+    },
+    "timestamp": 1797706511.2092347,
+    "simulation_time_s": 0.035,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706511.434089,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706511.2908335,
+    "positions": {
+     "FL_hip_joint": -3.0023208901275896e-06,
+     "FL_thigh_joint": 0.8218644245143303,
+     "FL_calf_joint": -1.5827127833472519,
+     "FR_hip_joint": 1.160535365171556e-06,
+     "FR_thigh_joint": 0.821864700604377,
+     "FR_calf_joint": -1.5827121792023986,
+     "RL_hip_joint": 2.5627759278977084e-05,
+     "RL_thigh_joint": 0.8074648838707122,
+     "RL_calf_joint": -1.5550061790444183,
+     "RR_hip_joint": -2.5673636702988208e-05,
+     "RR_thigh_joint": 0.8074646834240128,
+     "RR_calf_joint": -1.5550053523207599
+    },
+    "velocities": {
+     "FL_hip_joint": -0.021660096908240868,
+     "FL_thigh_joint": -0.3299587761279973,
+     "FL_calf_joint": -0.05585203065280708,
+     "FR_hip_joint": 0.02141364911650701,
+     "FR_thigh_joint": -0.3299176276112119,
+     "FR_calf_joint": -0.05593241459017606,
+     "RL_hip_joint": -0.0078001041709048445,
+     "RL_thigh_joint": -0.4152272114265518,
+     "RL_calf_joint": 0.1523190462188021,
+     "RR_hip_joint": 0.00754130918401954,
+     "RR_thigh_joint": -0.41524110640788797,
+     "RR_calf_joint": 0.15220940385194232
+    },
+    "accelerations": {
+     "FL_hip_joint": 2.825785690114756,
+     "FL_thigh_joint": -39.10034910741636,
+     "FL_calf_joint": 131.74635977203832,
+     "FR_hip_joint": -2.8135084526896783,
+     "FR_thigh_joint": -39.10180578774547,
+     "FR_calf_joint": 131.74507540729434,
+     "RL_hip_joint": 1.0252703070725104,
+     "RL_thigh_joint": -1.227390998356018,
+     "RL_calf_joint": 69.93499676367395,
+     "RR_hip_joint": -1.0180319731869627,
+     "RR_thigh_joint": -1.2406699854113477,
+     "RR_calf_joint": 69.92739392818339
+    },
+    "efforts": {
+     "FL_hip_joint": 0.1470217878841997,
+     "FL_thigh_joint": -0.9861673900321164,
+     "FL_calf_joint": 9.592350829083454,
+     "FR_hip_joint": -0.14521060191717414,
+     "FR_thigh_joint": -0.9864122441773988,
+     "FR_calf_joint": 9.592646168361643,
+     "RL_hip_joint": 0.05224350615816298,
+     "RL_thigh_joint": 1.3344759691138341,
+     "RL_calf_joint": 5.155239995801438,
+     "RR_hip_joint": -0.050597397769182505,
+     "RR_thigh_joint": 1.3342642167468215,
+     "RR_calf_joint": 5.155510641919236
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706511.4354188,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9996093697728574,
+     "y": -0.2503001861024021,
+     "z": 0.7900311000920263
+    },
+    "timestamp": 1797706511.2919338,
+    "simulation_time_s": 0.04,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706511.6379688,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706511.6085174,
+    "positions": {
+     "FL_hip_joint": 2.8938628704999445e-05,
+     "FL_thigh_joint": 0.8020899145158323,
+     "FL_calf_joint": -1.5346266363495926,
+     "FR_hip_joint": -2.936247020667504e-05,
+     "FR_thigh_joint": 0.8020891367843418,
+     "FR_calf_joint": -1.534628474687458,
+     "RL_hip_joint": 0.0016040085270521663,
+     "RL_thigh_joint": 0.7996864651922145,
+     "RL_calf_joint": -1.5320258050205418,
+     "RR_hip_joint": -0.0016029706099730718,
+     "RR_thigh_joint": 0.7996844624573403,
+     "RR_calf_joint": -1.5320280397966448
+    },
+    "velocities": {
+     "FL_hip_joint": 0.0026369219900401007,
+     "FL_thigh_joint": -0.06744657850740916,
+     "FL_calf_joint": -0.0545737805031592,
+     "FR_hip_joint": -0.00258830363647178,
+     "FR_thigh_joint": -0.06744432579441569,
+     "FR_calf_joint": -0.05457369934595925,
+     "RL_hip_joint": 0.0013697242813923403,
+     "RL_thigh_joint": 0.009007916179262238,
+     "RL_calf_joint": -0.19671766441655125,
+     "RR_hip_joint": -0.0013123064258864481,
+     "RR_thigh_joint": 0.009004692253892601,
+     "RR_calf_joint": -0.1967116962521607
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.32372696908586995,
+     "FL_thigh_joint": 4.857807617820216,
+     "FL_calf_joint": -19.36870481175248,
+     "FR_hip_joint": 0.3216547102776177,
+     "FR_thigh_joint": 4.8580335504278676,
+     "FR_calf_joint": -19.36845842262548,
+     "RL_hip_joint": -0.1490000204398143,
+     "RL_thigh_joint": 0.4987116945378176,
+     "RL_calf_joint": -10.859266297947158,
+     "RR_hip_joint": 0.14801529295242588,
+     "RR_thigh_joint": 0.4987805626658073,
+     "RR_calf_joint": -10.858752458481291
+    },
+    "efforts": {
+     "FL_hip_joint": -0.01850618879804241,
+     "FL_thigh_joint": 0.23466116507905832,
+     "FL_calf_joint": 2.6212607313766276,
+     "FR_hip_joint": 0.018203660279885497,
+     "FR_thigh_joint": 0.23471842675716276,
+     "FR_calf_joint": 2.621412397705697,
+     "RL_hip_joint": -0.10506137451127628,
+     "RL_thigh_joint": -0.013060596308828804,
+     "RL_calf_joint": 3.2412328461742335,
+     "RR_hip_joint": 0.10464982661621883,
+     "RR_thigh_joint": -0.012883748792600715,
+     "RR_calf_joint": 3.2413949390890706
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706511.639031,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.999054087871088,
+     "y": -0.2509569080498983,
+     "z": 0.7818226893883169
+    },
+    "timestamp": 1797706511.609594,
+    "simulation_time_s": 0.12500000000000003,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706511.7388039,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706511.708384,
+    "positions": {
+     "FL_hip_joint": 4.059152835445453e-05,
+     "FL_thigh_joint": 0.8018301495149542,
+     "FL_calf_joint": -1.5352542995677867,
+     "FR_hip_joint": -4.081621336426938e-05,
+     "FR_thigh_joint": 0.8018293882896235,
+     "FR_calf_joint": -1.5352561340757676,
+     "RL_hip_joint": 0.0016101438641884847,
+     "RL_thigh_joint": 0.799724929986311,
+     "RL_calf_joint": -1.5332047510677977,
+     "RR_hip_joint": -0.0016088422918209473,
+     "RR_thigh_joint": 0.7997229135501427,
+     "RR_calf_joint": -1.5332069484715787
+    },
+    "velocities": {
+     "FL_hip_joint": 0.0023305799298910176,
+     "FL_thigh_joint": -0.05195300017561298,
+     "FL_calf_joint": -0.12553264363881075,
+     "FR_hip_joint": -0.002290748631518868,
+     "FR_thigh_joint": -0.051949698943671935,
+     "FR_calf_joint": -0.12553187766186968,
+     "RL_hip_joint": 0.0012270674272637026,
+     "RL_thigh_joint": 0.007692958819276566,
+     "RL_calf_joint": -0.23578920945120688,
+     "RR_hip_joint": -0.001174336369575072,
+     "RR_thigh_joint": 0.007690218560489008,
+     "RR_calf_joint": -0.23578173498675567
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.2918941383944258,
+     "FL_thigh_joint": 4.127129142572809,
+     "FL_calf_joint": -17.180194024321693,
+     "FR_hip_joint": 0.2897439266238626,
+     "FR_thigh_joint": 4.127349149562569,
+     "FR_calf_joint": -17.18002143941868,
+     "RL_hip_joint": -0.1280348652000658,
+     "RL_thigh_joint": -0.015637596681607135,
+     "RL_calf_joint": -9.382253831947594,
+     "RR_hip_joint": 0.12681286156102622,
+     "RR_thigh_joint": -0.015538627379175551,
+     "RR_calf_joint": -9.381893530624836
+    },
+    "efforts": {
+     "FL_hip_joint": -0.01755784966254057,
+     "FL_thigh_joint": 0.1700406849447756,
+     "FL_calf_joint": 3.042999810483205,
+     "FR_hip_joint": 0.017291570031231183,
+     "FR_thigh_joint": 0.17009163989905113,
+     "FR_calf_joint": 3.0431464717264443,
+     "RL_hip_joint": -0.10445885731148402,
+     "RL_thigh_joint": -0.01995584259915624,
+     "RL_calf_joint": 3.545652723726095,
+     "RR_hip_joint": 0.104052075153703,
+     "RR_thigh_joint": -0.019779504182367368,
+     "RR_calf_joint": 3.54580166499239
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706511.739692,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9990459185962055,
+     "y": -0.2510058389347915,
+     "z": 0.7819758142265312
+    },
+    "timestamp": 1797706511.7086663,
+    "simulation_time_s": 0.13000000000000003,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.007141,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706511.977367,
+    "positions": {
+     "FL_hip_joint": 6.672475802180962e-05,
+     "FL_thigh_joint": 0.8013911628936412,
+     "FL_calf_joint": -1.538831670331507,
+     "FR_hip_joint": -6.660847858882692e-05,
+     "FR_thigh_joint": 0.8013904775465241,
+     "FR_calf_joint": -1.5388334822421301,
+     "RL_hip_joint": 0.0016249090000494367,
+     "RL_thigh_joint": 0.7997453920609416,
+     "RL_calf_joint": -1.5376310899267231,
+     "RR_hip_joint": -0.0016229849003543523,
+     "RR_thigh_joint": 0.7997433504985718,
+     "RR_calf_joint": -1.5376331535649865
+    },
+    "velocities": {
+     "FL_hip_joint": 0.0014641284159937272,
+     "FL_thigh_joint": -0.020117214841579256,
+     "FL_calf_joint": -0.2865665949042611,
+     "FR_hip_joint": -0.0014495740124069263,
+     "FR_thigh_joint": -0.020111421073800307,
+     "FR_calf_joint": -0.28656483110500786,
+     "RL_hip_joint": 0.0008703759523274921,
+     "RL_thigh_joint": -0.0024585987889700713,
+     "RL_calf_joint": -0.3193595218240729,
+     "RR_hip_joint": -0.0008347925993939287,
+     "RR_thigh_joint": -0.0024597621616413313,
+     "RR_calf_joint": -0.31935025151420354
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.1925568439485108,
+     "FL_thigh_joint": 2.2932333300100893,
+     "FL_calf_joint": -10.96706734001836,
+     "FR_hip_joint": 0.1905834884246289,
+     "FR_thigh_joint": 2.293373695434312,
+     "FR_calf_joint": -10.967003424243899,
+     "RL_hip_joint": -0.0807778494622351,
+     "RL_thigh_joint": -0.7744881630828644,
+     "RL_calf_joint": -5.381611346476717,
+     "RR_hip_joint": 0.0792664702551118,
+     "RR_thigh_joint": -0.7743825985525632,
+     "RR_calf_joint": -5.381549624803569
+    },
+    "efforts": {
+     "FL_hip_joint": -0.013979825762323149,
+     "FL_thigh_joint": 0.02358490931834145,
+     "FL_calf_joint": 4.198103673586908,
+     "FR_hip_joint": 0.013841766377650921,
+     "FR_thigh_joint": 0.02361649256610379,
+     "FR_calf_joint": 4.1982416697148235,
+     "RL_hip_joint": -0.10312833376108568,
+     "RL_thigh_joint": 0.011787060101404434,
+     "RL_calf_joint": 4.366926882604308,
+     "RR_hip_joint": 0.102774163468696,
+     "RR_thigh_joint": 0.01195822510216131,
+     "RR_calf_joint": 4.367050555224967
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.007458,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9989998632888071,
+     "y": -0.2511559211581116,
+     "z": 0.7823617176801143
+    },
+    "timestamp": 1797706511.978379,
+    "simulation_time_s": 0.14500000000000005,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.072006,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.0405624,
+    "positions": {
+     "FL_hip_joint": 7.279079714349624e-05,
+     "FL_thigh_joint": 0.8013241056384898,
+     "FL_calf_joint": -1.5404517703620224,
+     "FR_hip_joint": -7.263884857470182e-05,
+     "FR_thigh_joint": 0.8013234517308491,
+     "FR_calf_joint": -1.5404535723958173,
+     "RL_hip_joint": 0.001628719437945513,
+     "RL_thigh_joint": 0.7997123031537589,
+     "RL_calf_joint": -1.5393157110919722,
+     "RR_hip_joint": -0.0016266474496236525,
+     "RR_thigh_joint": 0.799710257901295,
+     "RR_calf_joint": -1.5393177283787596
+    },
+    "velocities": {
+     "FL_hip_joint": 0.0012132078243373243,
+     "FL_thigh_joint": -0.013411451030284991,
+     "FL_calf_joint": -0.3240200061030629,
+     "FR_hip_joint": -0.0012060739971749808,
+     "FR_thigh_joint": -0.013405163135012124,
+     "FR_calf_joint": -0.3240180307374332,
+     "RL_hip_joint": 0.0007620875792152613,
+     "RL_thigh_joint": -0.006617781436552403,
+     "RL_calf_joint": -0.33692423304982333,
+     "RR_hip_joint": -0.0007325098538600472,
+     "RR_thigh_joint": -0.006618519455356684,
+     "RR_calf_joint": -0.3369149627545973
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.16254009382152645,
+     "FL_thigh_joint": 1.8241260106945703,
+     "FL_calf_joint": -9.060637405711248,
+     "FR_hip_joint": 0.1607079081439231,
+     "FR_thigh_joint": 1.8242246888537892,
+     "FR_calf_joint": -9.06057841173481,
+     "RL_hip_joint": -0.06761751172863129,
+     "RL_thigh_joint": -0.8550836261699359,
+     "RL_calf_joint": -4.188259609304936,
+     "RR_hip_joint": 0.06610647997198349,
+     "RR_thigh_joint": -0.8549939236612758,
+     "RR_calf_joint": -4.188255632548191
+    },
+    "efforts": {
+     "FL_hip_joint": -0.012788255977270941,
+     "FL_thigh_joint": -0.010706003609083095,
+     "FL_calf_joint": 4.539366601041868,
+     "FR_hip_joint": 0.012693952789771173,
+     "FR_thigh_joint": -0.010680144678614487,
+     "FR_calf_joint": 4.539502734895448,
+     "RL_hip_joint": -0.10271679571693115,
+     "RL_thigh_joint": 0.03266258274383486,
+     "RL_calf_joint": 4.607284803258215,
+     "RR_hip_joint": 0.10238784961762473,
+     "RR_thigh_joint": 0.03283172459677703,
+     "RR_calf_joint": 4.607403542769942
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.0731132,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9989791423974226,
+     "y": -0.25120518528146163,
+     "z": 0.7824690765311854
+    },
+    "timestamp": 1797706512.0409482,
+    "simulation_time_s": 0.15000000000000005,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.120841,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.0907362,
+    "positions": {
+     "FL_hip_joint": 4.4731501726933304e-05,
+     "FL_thigh_joint": 0.7988936781192416,
+     "FL_calf_joint": -1.5721540016727047,
+     "FR_hip_joint": -4.660135557686496e-05,
+     "FR_thigh_joint": 0.7988931354876028,
+     "FR_calf_joint": -1.5721549758070308,
+     "RL_hip_joint": 0.0016287916177734204,
+     "RL_thigh_joint": 0.7962243214859132,
+     "RL_calf_joint": -1.5690574972887508,
+     "RR_hip_joint": -0.00162731635862346,
+     "RR_thigh_joint": 0.7962219570007225,
+     "RR_calf_joint": -1.5690587722443285
+    },
+    "velocities": {
+     "FL_hip_joint": -0.0005674996676939289,
+     "FL_thigh_joint": -0.061389830172451025,
+     "FL_calf_joint": -0.0797879712372981,
+     "FR_hip_joint": 0.0005577959231641678,
+     "FR_thigh_joint": -0.061393723481507935,
+     "FR_calf_joint": -0.07977695144360489,
+     "RL_hip_joint": -0.00021971085361101772,
+     "RL_thigh_joint": -0.03637147090349812,
+     "RL_calf_joint": -0.12606294405787338,
+     "RR_hip_joint": 0.00021324427637216665,
+     "RR_thigh_joint": -0.03637777923622183,
+     "RR_calf_joint": -0.12605607784974462
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.06710165427615067,
+     "FL_thigh_joint": -0.8665882885419833,
+     "FL_calf_joint": 4.6356314156607255,
+     "FR_hip_joint": -0.06670346612684952,
+     "FR_thigh_joint": -0.8665890114366164,
+     "FR_calf_joint": 4.635622428249349,
+     "RL_hip_joint": 0.03443279537419208,
+     "RL_thigh_joint": 0.0579689390251481,
+     "RL_calf_joint": 2.9168796984947107,
+     "RR_hip_joint": -0.034057127435920265,
+     "RR_thigh_joint": 0.057953067254825186,
+     "RR_calf_joint": 2.916904297440709
+    },
+    "efforts": {
+     "FL_hip_joint": 0.0008387950064620899,
+     "FL_thigh_joint": 0.3552389370508181,
+     "FL_calf_joint": 6.2352882562074345,
+     "FR_hip_joint": -0.0006615171697221563,
+     "FR_thigh_joint": 0.35530015738005055,
+     "FR_calf_joint": 6.235315371759678,
+     "RL_hip_joint": -0.09641333483398437,
+     "RL_thigh_joint": 0.47244286753364484,
+     "RL_calf_joint": 6.1652960152511005,
+     "RR_hip_joint": 0.0963708747132824,
+     "RR_thigh_joint": 0.4726606469306837,
+     "RR_calf_joint": 6.165366986204837
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.1213708,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.99839481204709,
+     "y": -0.25243165653397265,
+     "z": 0.7832371355919827
+    },
+    "timestamp": 1797706512.0912251,
+    "simulation_time_s": 0.2600000000000001,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.182055,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.1518285,
+    "positions": {
+     "FL_hip_joint": 4.215737072745189e-05,
+     "FL_thigh_joint": 0.7985736459444116,
+     "FL_calf_joint": -1.5724656771286216,
+     "FR_hip_joint": -4.4068236012116614e-05,
+     "FR_thigh_joint": 0.7985730840595944,
+     "FR_calf_joint": -1.5724665964714999,
+     "RL_hip_joint": 0.0016277516052469276,
+     "RL_thigh_joint": 0.7960459911983904,
+     "RL_calf_joint": -1.5696317463829605,
+     "RR_hip_joint": -0.001626301009650143,
+     "RR_thigh_joint": 0.796043595069302,
+     "RR_calf_joint": -1.56963298657584
+    },
+    "velocities": {
+     "FL_hip_joint": -0.000514826199896284,
+     "FL_thigh_joint": -0.06400643496600886,
+     "FL_calf_joint": -0.06233509118338634,
+     "FR_hip_joint": 0.0005066239129496692,
+     "FR_thigh_joint": -0.06401028560168702,
+     "FR_calf_joint": -0.06232413289384063,
+     "RL_hip_joint": -0.00020800250529857188,
+     "RL_thigh_joint": -0.03566605750454693,
+     "RL_calf_joint": -0.11484981884197215,
+     "RR_hip_joint": 0.00020306979466342098,
+     "RR_thigh_joint": -0.03567238628410217,
+     "RR_calf_joint": -0.11484286630231164
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.06180116637874633,
+     "FL_thigh_joint": -0.7336260062695992,
+     "FL_calf_joint": 4.214816704945349,
+     "FR_hip_joint": -0.061434296074647676,
+     "FR_thigh_joint": -0.7336121167869152,
+     "FR_calf_joint": 4.214798674784134,
+     "RL_hip_joint": 0.03254492578540713,
+     "RL_thigh_joint": 0.0865125262419717,
+     "RL_calf_joint": 2.6882519268467036,
+     "RR_hip_joint": -0.03217111349349544,
+     "RR_thigh_joint": 0.08651089715292315,
+     "RR_calf_joint": 2.688269732925363
+    },
+    "efforts": {
+     "FL_hip_joint": 0.0007211079025475749,
+     "FL_thigh_joint": 0.39545585499724334,
+     "FL_calf_joint": 6.171259990002866,
+     "FR_hip_joint": -0.0005506942043731092,
+     "FR_thigh_joint": 0.39551873207363497,
+     "FR_calf_joint": 6.171282821780488,
+     "RL_hip_joint": -0.0964092319447391,
+     "RL_thigh_joint": 0.4839125893187548,
+     "RL_calf_joint": 6.1549145033894295,
+     "RR_hip_joint": 0.0963595158591746,
+     "RR_thigh_joint": 0.48413328979762477,
+     "RR_calf_joint": 6.154982168795009
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.183094,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9983752357640889,
+     "y": -0.25248839547873075,
+     "z": 0.783235664486987
+    },
+    "timestamp": 1797706512.1520975,
+    "simulation_time_s": 0.2650000000000001,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.223627,
+   "tag": "go2_pos",
+   "msg": {
+    "type": "position",
+    "twin_uuid": "id-7a58b87b",
+    "twin_name": "inspector_go2",
+    "position": {
+     "x": -1.45,
+     "y": -0.25,
+     "z": 0.28837250030255807
+    },
+    "timestamp": 1797706512.1133482,
+    "source_type": "edit"
+   }
+  },
+  {
+   "t": 1797706512.2355042,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.205701,
+    "positions": {
+     "FL_hip_joint": 3.852002027503289e-05,
+     "FL_thigh_joint": 0.792417671056704,
+     "FL_calf_joint": -1.57125787983603,
+     "FR_hip_joint": -4.065200722345781e-05,
+     "FR_thigh_joint": 0.7924169536856627,
+     "FR_calf_joint": -1.571257862866204,
+     "RL_hip_joint": 0.0016167993526671235,
+     "RL_thigh_joint": 0.7934516178421849,
+     "RL_calf_joint": -1.5750774205082505,
+     "RR_hip_joint": -0.0016148106132037043,
+     "RR_thigh_joint": 0.7934487794854996,
+     "RR_calf_joint": -1.5750780783423708
+    },
+    "velocities": {
+     "FL_hip_joint": 0.00017226110113748952,
+     "FL_thigh_joint": -0.02976903667201481,
+     "FL_calf_joint": 0.014893111972958055,
+     "FR_hip_joint": -0.00017407581988678435,
+     "FR_thigh_joint": -0.02976838650581033,
+     "FR_calf_joint": 0.014898473869993791,
+     "RL_hip_joint": -5.9354824883619006e-05,
+     "RL_thigh_joint": -0.011284091673959464,
+     "RL_calf_joint": -0.019813534500507487,
+     "RR_hip_joint": 6.608585044630556e-05,
+     "RR_thigh_joint": -0.011285772962566831,
+     "RR_calf_joint": -0.019811346843738708
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.020093225733500475,
+     "FL_thigh_joint": 0.7493024789339078,
+     "FL_calf_joint": -0.46997133939149194,
+     "FR_hip_joint": 0.020033058610822607,
+     "FR_thigh_joint": 0.7493347209306034,
+     "FR_calf_joint": -0.47005979011106547,
+     "RL_hip_joint": 0.008310575888989646,
+     "RL_thigh_joint": 0.27462859709746823,
+     "RL_calf_joint": 0.4173529363316675,
+     "RR_hip_joint": -0.00840393204495804,
+     "RR_thigh_joint": 0.27466779073376557,
+     "RR_calf_joint": 0.41726299872414074
+    },
+    "efforts": {
+     "FL_hip_joint": -0.003282682401342842,
+     "FL_thigh_joint": 0.7592388768692324,
+     "FL_calf_joint": 5.6227774917313,
+     "FR_hip_joint": 0.003420153038313829,
+     "FR_thigh_joint": 0.7592938620179834,
+     "FR_calf_joint": 5.6227496976486995,
+     "RL_hip_joint": -0.09667323418803206,
+     "RL_thigh_joint": 0.581741378561137,
+     "RL_calf_joint": 6.106243096857374,
+     "RR_hip_joint": 0.09651389134244583,
+     "RR_thigh_joint": 0.5819769298547853,
+     "RR_calf_joint": 6.106283850723281
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.236684,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9981242011689139,
+     "y": -0.25353882691001295,
+     "z": 0.7831094639084379
+    },
+    "timestamp": 1797706512.2060962,
+    "simulation_time_s": 0.3750000000000002,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.295826,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.265735,
+    "positions": {
+     "FL_hip_joint": 3.938269891070933e-05,
+     "FL_thigh_joint": 0.7922844469046698,
+     "FL_calf_joint": -1.571192663418212,
+     "FR_hip_joint": -4.152435093063143e-05,
+     "FR_thigh_joint": 0.7922837333066077,
+     "FR_calf_joint": -1.5711926214310152,
+     "RL_hip_joint": 0.001616498115029162,
+     "RL_thigh_joint": 0.7934011353482233,
+     "RL_calf_joint": -1.5751675984786824,
+     "RR_hip_joint": -0.0016144772386393084,
+     "RR_thigh_joint": 0.7933982892550513,
+     "RR_calf_joint": -1.575168247177853
+    },
+    "velocities": {
+     "FL_hip_joint": 0.00017253572713528878,
+     "FL_thigh_joint": -0.02664483040684531,
+     "FL_calf_joint": 0.013043283563571555,
+     "FR_hip_joint": -0.0001744687414347236,
+     "FR_thigh_joint": -0.026644075810982302,
+     "FR_calf_joint": 0.013048287037760547,
+     "RL_hip_joint": -6.024752759227636e-05,
+     "RL_thigh_joint": -0.010096498792302077,
+     "RL_calf_joint": -0.018035594086387278,
+     "RR_hip_joint": 6.667491287919081e-05,
+     "RR_thigh_joint": -0.010098046089664255,
+     "RR_calf_joint": -0.018033767096435522
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.020288462193191137,
+     "FL_thigh_joint": 0.7448195104168498,
+     "FL_calf_joint": -0.46526291493140093,
+     "FR_hip_joint": 0.020231288351920895,
+     "FR_thigh_joint": 0.7448488424422806,
+     "FR_calf_joint": -0.46535231019541357,
+     "RL_hip_joint": 0.008213803411489806,
+     "RL_thigh_joint": 0.2734430547896487,
+     "RL_calf_joint": 0.41655766974793096,
+     "RR_hip_joint": -0.008313851485695523,
+     "RR_thigh_joint": 0.27347844536998167,
+     "RR_calf_joint": 0.41646823919390386
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0033447678233269108,
+     "FL_thigh_joint": 0.7554324524980687,
+     "FL_calf_joint": 5.626164827017603,
+     "FR_hip_joint": 0.003483575352728175,
+     "FR_thigh_joint": 0.755486591350355,
+     "FR_calf_joint": 5.626136659946346,
+     "RL_hip_joint": -0.0966518322107257,
+     "RL_thigh_joint": 0.5802919846693232,
+     "RL_calf_joint": 6.105261313162577,
+     "RR_hip_joint": 0.09649212168954442,
+     "RR_thigh_joint": 0.580527459647179,
+     "RR_calf_joint": 6.105303001608356
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.297219,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9981198918701978,
+     "y": -0.25358490246502297,
+     "z": 0.7831072046455232
+    },
+    "timestamp": 1797706512.2660584,
+    "simulation_time_s": 0.3800000000000002,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.350935,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.32068,
+    "positions": {
+     "FL_hip_joint": 5.271520246610789e-05,
+     "FL_thigh_joint": 0.7926715604222492,
+     "FL_calf_joint": -1.5711346605507497,
+     "FR_hip_joint": -5.504169728143462e-05,
+     "FR_thigh_joint": 0.7926709855267893,
+     "FR_calf_joint": -1.5711345113290909,
+     "RL_hip_joint": 0.001608711438292218,
+     "RL_thigh_joint": 0.7936445118749376,
+     "RL_calf_joint": -1.5748369520803143,
+     "RR_hip_joint": -0.0016063940026470483,
+     "RR_thigh_joint": 0.7936415547211174,
+     "RR_calf_joint": -1.5748377833524678
+    },
+    "velocities": {
+     "FL_hip_joint": 6.45364694038167e-05,
+     "FL_thigh_joint": 0.024758449356340594,
+     "FL_calf_joint": -0.0035870806383274693,
+     "FR_hip_joint": -6.49968519221202e-05,
+     "FR_thigh_joint": 0.02475990254042732,
+     "FR_calf_joint": -0.003589376761239105,
+     "RL_hip_joint": -6.983764085502042e-05,
+     "RL_thigh_joint": 0.011620378605363753,
+     "RL_calf_joint": 0.021142670385261988,
+     "RR_hip_joint": 6.99035139764901e-05,
+     "RR_thigh_joint": 0.011619390067091577,
+     "RR_calf_joint": 0.021138595210020872
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.008706801352523996,
+     "FL_thigh_joint": 0.3367180269549124,
+     "FL_calf_joint": 0.0019992605459719925,
+     "FR_hip_joint": 0.00872829660103136,
+     "FR_thigh_joint": 0.3367242968433537,
+     "FR_calf_joint": 0.0019362315799469343,
+     "RL_hip_joint": 0.00601102791868513,
+     "RL_thigh_joint": 0.15522934269177924,
+     "RL_calf_joint": 0.3426589102478772,
+     "RR_hip_joint": -0.006060782896467387,
+     "RR_thigh_joint": 0.15522766974194013,
+     "RR_calf_joint": 0.3426204357780023
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0035597792610322756,
+     "FL_thigh_joint": 0.479575153408079,
+     "FL_calf_joint": 5.7075088953660185,
+     "FR_hip_joint": 0.003702917269175626,
+     "FR_thigh_joint": 0.47961451729376225,
+     "FR_calf_joint": 5.707506248544304,
+     "RL_hip_joint": -0.096116974650867,
+     "RL_thigh_joint": 0.45842911962815247,
+     "RL_calf_joint": 5.896957411056676,
+     "RR_hip_joint": 0.09597662792545936,
+     "RR_thigh_joint": 0.4586701671173194,
+     "RR_calf_joint": 5.89704187159892
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.351754,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.99815826045992,
+     "y": -0.2545506229827059,
+     "z": 0.7831163391412655
+    },
+    "timestamp": 1797706512.320972,
+    "simulation_time_s": 0.4900000000000003,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.4144452,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.384724,
+    "positions": {
+     "FL_hip_joint": 5.301445624036785e-05,
+     "FL_thigh_joint": 0.792802109062879,
+     "FL_calf_joint": -1.5711522295403726,
+     "FR_hip_joint": -5.534249317986825e-05,
+     "FR_thigh_joint": 0.7928015414907862,
+     "FR_calf_joint": -1.5711520930144,
+     "RL_hip_joint": 0.0016083693644524742,
+     "RL_thigh_joint": 0.7937058729680201,
+     "RL_calf_joint": -1.5747243220325284,
+     "RR_hip_joint": -0.0016060523023831534,
+     "RR_thigh_joint": 0.7937029107996042,
+     "RR_calf_joint": -1.5747251744141595
+    },
+    "velocities": {
+     "FL_hip_joint": 5.985075485199203e-05,
+     "FL_thigh_joint": 0.026109728125953094,
+     "FL_calf_joint": -0.0035137979245631816,
+     "FR_hip_joint": -6.015917968672545e-05,
+     "FR_thigh_joint": 0.026111192799391825,
+     "FR_calf_joint": -0.003516337061859552,
+     "RL_hip_joint": -6.84147679487496e-05,
+     "RL_thigh_joint": 0.012272218616506833,
+     "RL_calf_joint": 0.02252600955715794,
+     "RR_hip_joint": 6.834005277898062e-05,
+     "RR_thigh_joint": 0.012271215697361101,
+     "RR_calf_joint": 0.022521787661680306
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.008160410871628443,
+     "FL_thigh_joint": 0.3163111194162411,
+     "FL_calf_joint": 0.008858901799811747,
+     "FR_hip_joint": 0.008182355430792043,
+     "FR_thigh_joint": 0.31631724421172436,
+     "FR_calf_joint": 0.008798667593964637,
+     "RL_hip_joint": 0.005757493269582525,
+     "RL_thigh_joint": 0.146874230996346,
+     "RL_calf_joint": 0.32660806557734645,
+     "RR_hip_joint": -0.005803193303568932,
+     "RR_thigh_joint": 0.14687246441654267,
+     "RR_calf_joint": 0.32657219679887817
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0035501309643893738,
+     "FL_thigh_joint": 0.46248387311267897,
+     "FL_calf_joint": 5.708708247251611,
+     "FR_hip_joint": 0.003692482948418798,
+     "FR_thigh_joint": 0.46252259882903757,
+     "FR_calf_joint": 5.7087077901334675,
+     "RL_hip_joint": -0.09610366045240296,
+     "RL_thigh_joint": 0.45033811065249174,
+     "RL_calf_joint": 5.8812428144988305,
+     "RR_hip_joint": 0.09596421907496394,
+     "RR_thigh_joint": 0.4505796256494658,
+     "RR_calf_joint": 5.88132969214732
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.415444,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.998165966694028,
+     "y": -0.2545874711041554,
+     "z": 0.7831165255501649
+    },
+    "timestamp": 1797706512.3850527,
+    "simulation_time_s": 0.49500000000000033,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.467784,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.4369478,
+    "positions": {
+     "FL_hip_joint": 5.4807956334917634e-05,
+     "FL_thigh_joint": 0.7965832186604279,
+     "FL_calf_joint": -1.5713994713426815,
+     "FR_hip_joint": -5.70347377971562e-05,
+     "FR_thigh_joint": 0.7965828227403995,
+     "FR_calf_joint": -1.5713998001419958,
+     "RL_hip_joint": 0.0016034845965385812,
+     "RL_thigh_joint": 0.7955067281541649,
+     "RL_calf_joint": -1.5712606516203658,
+     "RR_hip_joint": -0.001601255472660983,
+     "RR_thigh_joint": 0.7955036406878726,
+     "RR_calf_joint": -1.5712620563922532
+    },
+    "velocities": {
+     "FL_hip_joint": -1.699131025291073e-05,
+     "FL_thigh_joint": 0.03641777465969267,
+     "FL_calf_joint": -0.0014220089936364802,
+     "FR_hip_joint": 1.8508046935471853e-05,
+     "FR_thigh_joint": 0.03641934521872851,
+     "FR_calf_joint": -0.0014268706118186296,
+     "RL_hip_joint": -2.0122665492481653e-05,
+     "RL_thigh_joint": 0.017431366391703746,
+     "RL_calf_joint": 0.03401350734528595,
+     "RR_hip_joint": 1.917327075986527e-05,
+     "RR_thigh_joint": 0.017430108613245517,
+     "RR_calf_joint": 0.034008416810174934
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.0007031425891330656,
+     "FL_thigh_joint": -0.054169114033193466,
+     "FL_calf_joint": 0.010784882546602148,
+     "FR_hip_joint": -0.0006977422213463313,
+     "FR_thigh_joint": -0.054171509123996486,
+     "FR_calf_joint": 0.010788565097300307,
+     "RL_hip_joint": -0.0002962823206669185,
+     "RL_thigh_joint": -0.02474201740578863,
+     "RL_calf_joint": -0.04756768485816565,
+     "RR_hip_joint": 0.000302430460076053,
+     "RR_thigh_joint": -0.02474563263327667,
+     "RR_calf_joint": -0.047556881800034034
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0032078548642968975,
+     "FL_thigh_joint": 0.10467193869350427,
+     "FL_calf_joint": 5.718692355435418,
+     "FR_hip_joint": 0.0033328896197917924,
+     "FR_thigh_joint": 0.10469634291056873,
+     "FR_calf_joint": 5.7187410937453045,
+     "RL_hip_joint": -0.09608075547236769,
+     "RL_thigh_joint": 0.27873343253935645,
+     "RL_calf_joint": 5.543379958110496,
+     "RR_hip_joint": 0.09595251403983987,
+     "RR_thigh_joint": 0.2789861488177092,
+     "RR_calf_joint": 5.543515975282602
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.468504,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9984355526767357,
+     "y": -0.25520242080896716,
+     "z": 0.783109028284516
+    },
+    "timestamp": 1797706512.4373903,
+    "simulation_time_s": 0.6050000000000004,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.5281081,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.4970112,
+    "positions": {
+     "FL_hip_joint": 5.470982696815062e-05,
+     "FL_thigh_joint": 0.7967638867572742,
+     "FL_calf_joint": -1.5714064066147575,
+     "FR_hip_joint": -5.692899213443127e-05,
+     "FR_thigh_joint": 0.7967634986363017,
+     "FR_calf_joint": -1.5714067596020351,
+     "RL_hip_joint": 0.001603395163053095,
+     "RL_thigh_joint": 0.795593206913981,
+     "RL_calf_joint": -1.5710918686350699,
+     "RR_hip_joint": -0.001601170692977337,
+     "RR_thigh_joint": 0.7955901130885997,
+     "RR_calf_joint": -1.5710932986091526
+    },
+    "velocities": {
+     "FL_hip_joint": -1.962587335340224e-05,
+     "FL_thigh_joint": 0.036133619369243496,
+     "FL_calf_joint": -0.0013870544151726308,
+     "FR_hip_joint": 2.114913254498548e-05,
+     "FR_thigh_joint": 0.03613517918043091,
+     "FR_calf_joint": -0.0013918920078720746,
+     "RL_hip_joint": -1.7886697097246004e-05,
+     "RL_thigh_joint": 0.017295751963241058,
+     "RL_calf_joint": 0.033756597059154535,
+     "RR_hip_joint": 1.695593672920667e-05,
+     "RR_thigh_joint": 0.01729448014541954,
+     "RR_calf_joint": 0.03375155662011973
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.0010040693383306376,
+     "FL_thigh_joint": -0.0668529470375745,
+     "FL_calf_joint": 0.010239620155743978,
+     "FR_hip_joint": -0.0009994901670609124,
+     "FR_thigh_joint": -0.06685589466923147,
+     "FR_calf_joint": 0.010245746506086562,
+     "RL_hip_joint": -0.0005196042148885027,
+     "RL_thigh_joint": -0.030747626307746856,
+     "RL_calf_joint": -0.06052416823931139,
+     "RR_hip_joint": 0.0005269209928346896,
+     "RR_thigh_joint": -0.03075147647378884,
+     "RR_calf_joint": -0.060511809582720844
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0031865295185775936,
+     "FL_thigh_joint": 0.09125458754161944,
+     "FL_calf_joint": 5.719067752382705,
+     "FR_hip_joint": 0.003311035986216541,
+     "FR_thigh_joint": 0.09127840834871465,
+     "FR_calf_joint": 5.719118364418755,
+     "RL_hip_joint": -0.09608833979935999,
+     "RL_thigh_joint": 0.27230586938260654,
+     "RL_calf_joint": 5.530784592902832,
+     "RR_hip_joint": 0.09596028873509979,
+     "RR_thigh_joint": 0.2725591555782805,
+     "RR_calf_joint": 5.530922427329386
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.529004,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9984509589466876,
+     "y": -0.2552216669070368,
+     "z": 0.7831090260385768
+    },
+    "timestamp": 1797706512.4972367,
+    "simulation_time_s": 0.6100000000000004,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.581247,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.5506887,
+    "positions": {
+     "FL_hip_joint": 5.006243592959115e-05,
+     "FL_thigh_joint": 0.799954169547673,
+     "FL_calf_joint": -1.5715237529077992,
+     "FR_hip_joint": -5.2149228562391254e-05,
+     "FR_thigh_joint": 0.7999539235271227,
+     "FR_calf_joint": -1.5715245291131743,
+     "RL_hip_joint": 0.0016037762125583113,
+     "RL_thigh_joint": 0.7971190251459417,
+     "RL_calf_joint": -1.5681159610123216,
+     "RR_hip_joint": -0.0016016106053257676,
+     "RR_thigh_joint": 0.7971157666344824,
+     "RR_calf_joint": -1.5681178344581852
+    },
+    "velocities": {
+     "FL_hip_joint": -5.572999704072408e-05,
+     "FL_thigh_joint": 0.020162214943543564,
+     "FL_calf_joint": -0.0007313188535572108,
+     "FR_hip_joint": 5.640181783836146e-05,
+     "FR_thigh_joint": 0.020163170617968428,
+     "FR_calf_joint": -0.0007338249713261927,
+     "RL_hip_joint": 1.8716791669712345e-05,
+     "RL_thigh_joint": 0.009637343219487766,
+     "RL_calf_joint": 0.01876013797898649,
+     "RR_hip_joint": -1.879275235057364e-05,
+     "RR_thigh_joint": 0.009635598158598472,
+     "RR_calf_joint": 0.01875727106273212
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.005188565408545287,
+     "FL_thigh_joint": -0.2280131283077651,
+     "FL_calf_joint": 0.015562404244604977,
+     "FR_hip_joint": -0.005194524402986289,
+     "FR_thigh_joint": -0.22802391717412718,
+     "FR_calf_joint": 0.015600386433874291,
+     "RL_hip_joint": -0.0033831113292137616,
+     "RL_thigh_joint": -0.10498785612361772,
+     "RL_calf_joint": -0.21361380469318192,
+     "RR_hip_joint": 0.003403398215326092,
+     "RR_thigh_joint": -0.10499536278225463,
+     "RR_calf_joint": -0.21358350380157276
+    },
+    "efforts": {
+     "FL_hip_joint": -0.00268987545901482,
+     "FL_thigh_joint": -0.09393566572350824,
+     "FL_calf_joint": 5.725457035699081,
+     "FR_hip_joint": 0.0028108648080394693,
+     "FR_thigh_joint": -0.09392056480882825,
+     "FR_calf_joint": 5.72553142255032,
+     "RL_hip_joint": -0.09632691250643866,
+     "RL_thigh_joint": 0.18382839138276777,
+     "RL_calf_joint": 5.358449627067435,
+     "RR_hip_joint": 0.0961976996559485,
+     "RR_thigh_joint": 0.18409697087224608,
+     "RR_calf_joint": 5.358613303115464
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.581849,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9988201222506181,
+     "y": -0.25540356530795333,
+     "z": 0.7831082713553621
+    },
+    "timestamp": 1797706512.5510983,
+    "simulation_time_s": 0.7200000000000005,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.6403682,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.609971,
+    "positions": {
+     "FL_hip_joint": 4.978111022858366e-05,
+     "FL_thigh_joint": 0.8000500845997157,
+     "FL_calf_joint": -1.5715272132545617,
+     "FR_hip_joint": -5.186487353081976e-05,
+     "FR_thigh_joint": 0.8000498431719961,
+     "FR_calf_joint": -1.571528001220508,
+     "RL_hip_joint": 0.0016038747794095863,
+     "RL_thigh_joint": 0.7971648753110029,
+     "RL_calf_joint": -1.5680267236793812,
+     "RR_hip_joint": -0.0016017093090765844,
+     "RR_thigh_joint": 0.7971616079454852,
+     "RR_calf_joint": -1.5680286108461439
+    },
+    "velocities": {
+     "FL_hip_joint": -5.626514020149751e-05,
+     "FL_thigh_joint": 0.019183010408546034,
+     "FL_calf_joint": -0.0006920693524896962,
+     "FR_hip_joint": 5.687100631429959e-05,
+     "FR_thigh_joint": 0.019183928974682858,
+     "FR_calf_joint": -0.0006944214667161825,
+     "RL_hip_joint": 1.9713370254985423e-05,
+     "RL_thigh_joint": 0.009170033012246243,
+     "RL_calf_joint": 0.017847466588065033,
+     "RR_hip_joint": -1.9740750163344275e-05,
+     "RR_thigh_joint": 0.009168262200569918,
+     "RR_calf_joint": 0.017844722408288622
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.005254852246036279,
+     "FL_thigh_joint": -0.2298544101395521,
+     "FL_calf_joint": 0.01578241965475513,
+     "FR_hip_joint": -0.005261020862374011,
+     "FR_thigh_joint": -0.22986526249230366,
+     "FR_calf_joint": 0.01582078410149279,
+     "RL_hip_joint": -0.003424177823038832,
+     "RL_thigh_joint": -0.10579601343113865,
+     "RL_calf_joint": -0.215155681977393,
+     "RR_hip_joint": 0.003444558267018394,
+     "RR_thigh_joint": -0.10580352806628923,
+     "RR_calf_joint": -0.21512532241303006
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0026693661735311246,
+     "FL_thigh_joint": -0.09714368485723725,
+     "FL_calf_joint": 5.725556826891723,
+     "FR_hip_joint": 0.0027905428067133064,
+     "FR_thigh_joint": -0.09712878158534219,
+     "FR_calf_joint": 5.725631453910577,
+     "RL_hip_joint": -0.09633887350351694,
+     "RL_thigh_joint": 0.18229222590154254,
+     "RL_calf_joint": 5.355476191090799,
+     "RR_hip_joint": 0.0962093928336495,
+     "RR_thigh_joint": 0.1825616321227362,
+     "RR_calf_joint": 5.355640401341155
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.6413,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9988397468466229,
+     "y": -0.255396264762541,
+     "z": 0.7831087986672629
+    },
+    "timestamp": 1797706512.6103764,
+    "simulation_time_s": 0.7250000000000005,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.690655,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.660622,
+    "positions": {
+     "FL_hip_joint": 4.400725194548853e-05,
+     "FL_thigh_joint": 0.8009548194665899,
+     "FL_calf_joint": -1.5715543904100882,
+     "FR_hip_joint": -4.610604276466121e-05,
+     "FR_thigh_joint": 0.8009546346448336,
+     "FR_calf_joint": -1.571555251176249,
+     "RL_hip_joint": 0.0016065771527026395,
+     "RL_thigh_joint": 0.7975990214690717,
+     "RL_calf_joint": -1.5671831752247936,
+     "RR_hip_joint": -0.0016043611816182386,
+     "RR_thigh_joint": 0.7975955410508866,
+     "RR_calf_joint": -1.567185218365953
+    },
+    "velocities": {
+     "FL_hip_joint": -4.8837702396863715e-05,
+     "FL_thigh_joint": -0.00025202182788200845,
+     "FL_calf_joint": 9.977952661679713e-05,
+     "FR_hip_joint": 4.8044694738769446e-05,
+     "FR_thigh_joint": -0.00025177570560712024,
+     "FR_calf_joint": 0.00010045596107920099,
+     "RL_hip_joint": 2.740653724563258e-05,
+     "RL_thigh_joint": -9.019116007389331e-05,
+     "RL_calf_joint": -0.0001914076697827709,
+     "RR_hip_joint": -2.650895694611787e-05,
+     "RR_thigh_joint": -9.241782064998288e-05,
+     "RR_calf_joint": -0.00019189495485379886
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.004514904611065518,
+     "FL_thigh_joint": -0.1833159348168607,
+     "FL_calf_joint": 0.012387417594368344,
+     "FR_hip_joint": -0.0045213223743090225,
+     "FR_thigh_joint": -0.1833229658057718,
+     "FR_calf_joint": 0.012416569005807787,
+     "RL_hip_joint": -0.00293614953857535,
+     "RL_thigh_joint": -0.08428700621563578,
+     "RL_calf_joint": -0.17072673866169907,
+     "RR_hip_joint": 0.002951663943282057,
+     "RR_thigh_joint": -0.08429165880029288,
+     "RR_calf_joint": -0.1707063998578633
+    },
+    "efforts": {
+     "FL_hip_joint": -0.002356190234800201,
+     "FL_thigh_joint": -0.0791299859133884,
+     "FL_calf_joint": 5.724044533093147,
+     "FR_hip_joint": 0.002486286803437337,
+     "FR_thigh_joint": -0.079116446169792,
+     "FR_calf_joint": 5.724110867791416,
+     "RL_hip_joint": -0.09655171320994353,
+     "RL_thigh_joint": 0.19063304545697238,
+     "RL_calf_joint": 5.371913252701208,
+     "RR_hip_joint": 0.09641385467649452,
+     "RR_thigh_joint": 0.19092164492909974,
+     "RR_calf_joint": 5.3720793552223665
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.692377,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9992027449135741,
+     "y": -0.25513384463639116,
+     "z": 0.783118735899242
+    },
+    "timestamp": 1797706512.6609037,
+    "simulation_time_s": 0.8300000000000006,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.7521029,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.7204993,
+    "positions": {
+     "FL_hip_joint": 4.3768160549352796e-05,
+     "FL_thigh_joint": 0.8009497648709911,
+     "FL_calf_joint": -1.571553744650489,
+     "FR_hip_joint": -4.587120114134297e-05,
+     "FR_thigh_joint": 0.800949581172249,
+     "FR_calf_joint": -1.5715546014701798,
+     "RL_hip_joint": 0.0016067132528179789,
+     "RL_thigh_joint": 0.7975967616476302,
+     "RL_calf_joint": -1.5671876518320715,
+     "RR_hip_joint": -0.0016044926193328642,
+     "RR_thigh_joint": 0.7975932700236562,
+     "RR_calf_joint": -1.5671896970169772
+    },
+    "velocities": {
+     "FL_hip_joint": -4.781827922714587e-05,
+     "FL_thigh_joint": -0.0010109191197462057,
+     "FL_calf_joint": 0.00012915191983860409,
+     "FR_hip_joint": 4.6968324663648384e-05,
+     "FR_thigh_joint": -0.0010106945169227567,
+     "FR_calf_joint": 0.00012994121384701804,
+     "RL_hip_joint": 2.722002306789427e-05,
+     "RL_thigh_joint": -0.0004519642882990482,
+     "RL_calf_joint": -0.0008953214555842414,
+     "RR_hip_joint": -2.6287542925111116e-05,
+     "RR_thigh_joint": -0.0004542054460683003,
+     "RR_calf_joint": -0.00089573020486561
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.004402831376500771,
+     "FL_thigh_joint": -0.17814144300778167,
+     "FL_calf_joint": 0.01198374507475819,
+     "FR_hip_joint": -0.004409090584037045,
+     "FR_thigh_joint": -0.17814812861908536,
+     "FR_calf_joint": 0.012011867699186496,
+     "RL_hip_joint": -0.002864208471084595,
+     "RL_thigh_joint": -0.08192278066378478,
+     "RL_calf_joint": -0.16593341423396168,
+     "RR_hip_joint": 0.0028792680368194823,
+     "RR_thigh_joint": -0.08192720156218058,
+     "RR_calf_joint": -0.1659139155450191
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0023474089023481294,
+     "FL_thigh_joint": -0.07512449451346136,
+     "FL_calf_joint": 5.723852335173967,
+     "FR_hip_joint": 0.0024780943974470563,
+     "FR_thigh_joint": -0.07511093938433862,
+     "FR_calf_joint": 5.723917814294521,
+     "RL_hip_joint": -0.09655906838563216,
+     "RL_thigh_joint": 0.1925301919489514,
+     "RL_calf_joint": 5.3756110563323976,
+     "RR_hip_joint": 0.09642072463877102,
+     "RR_thigh_joint": 0.19281975870663862,
+     "RR_calf_joint": 5.375776944050502
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.752317,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9992183106190103,
+     "y": -0.2551153167285328,
+     "z": 0.783119264619751
+    },
+    "timestamp": 1797706512.7207718,
+    "simulation_time_s": 0.8350000000000006,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.800492,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.7706206,
+    "positions": {
+     "FL_hip_joint": 4.013834734249585e-05,
+     "FL_thigh_joint": 0.8001869498290649,
+     "FL_calf_joint": -1.5715162184615221,
+     "FR_hip_joint": -4.237973319306281e-05,
+     "FR_thigh_joint": 0.8001867762057635,
+     "FR_calf_joint": -1.5715169025387692,
+     "RL_hip_joint": 0.0016090665328961987,
+     "RL_thigh_joint": 0.7972357152868939,
+     "RL_calf_joint": -1.5678917865208923,
+     "RR_hip_joint": -0.001606718063608259,
+     "RR_thigh_joint": 0.7972319791056676,
+     "RR_calf_joint": -1.5678938158099
+    },
+    "velocities": {
+     "FL_hip_joint": -2.1842895419000328e-05,
+     "FL_thigh_joint": -0.011127838350259841,
+     "FL_calf_joint": 0.00048745465691053526,
+     "FR_hip_joint": 2.024382350352546e-05,
+     "FR_thigh_joint": -0.011127773326765407,
+     "FR_calf_joint": 0.0004895503871435326,
+     "RL_hip_joint": 1.63683846962562e-05,
+     "RL_thigh_joint": -0.005288225412249662,
+     "RL_calf_joint": -0.010304880350011139,
+     "RR_hip_joint": -1.4975690048514485e-05,
+     "RR_thigh_joint": -0.005290577309141139,
+     "RR_calf_joint": -0.010304470730803742
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.0014985005542289542,
+     "FL_thigh_joint": -0.0518667424483894,
+     "FL_calf_joint": 0.002951465946210874,
+     "FR_hip_joint": -0.0014998708917328685,
+     "FR_thigh_joint": -0.05186616912978792,
+     "FR_calf_joint": 0.0029555671981427167,
+     "RL_hip_joint": -0.0009895610492076656,
+     "RL_thigh_joint": -0.024085788450118883,
+     "RL_calf_joint": -0.04879380848765891,
+     "RR_hip_joint": 0.0009939794773909938,
+     "RR_thigh_joint": -0.02408537174097347,
+     "RR_calf_joint": -0.048792682003551135
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0022762412275292663,
+     "FL_thigh_joint": 0.03512807201617912,
+     "FL_calf_joint": 5.719086739916495,
+     "FR_hip_joint": 0.0024197500297272996,
+     "FR_thigh_joint": 0.035141682826759946,
+     "FR_calf_joint": 5.719131906651733,
+     "RL_hip_joint": -0.09664152546971297,
+     "RL_thigh_joint": 0.2449377190058247,
+     "RL_calf_joint": 5.477710469547066,
+     "RR_hip_joint": 0.0964927390382736,
+     "RR_thigh_joint": 0.24524744465517048,
+     "RR_calf_joint": 5.477870949070116
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.8013928,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9994980461048111,
+     "y": -0.2546464708048872,
+     "z": 0.7831280552433147
+    },
+    "timestamp": 1797706512.7709494,
+    "simulation_time_s": 0.9400000000000007,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.859974,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.829482,
+    "positions": {
+     "FL_hip_joint": 4.0035361073689305e-05,
+     "FL_thigh_joint": 0.8001303309869637,
+     "FL_calf_joint": -1.5715137545154851,
+     "FR_hip_joint": -4.228480629943315e-05,
+     "FR_thigh_joint": 0.8001301577135715,
+     "FR_calf_joint": -1.5715144280541793,
+     "RL_hip_joint": 0.001609144808628907,
+     "RL_thigh_joint": 0.7972088019900196,
+     "RL_calf_joint": -1.5679442297325688,
+     "RR_hip_joint": -0.001606789331461328,
+     "RR_thigh_joint": 0.7972050540649561,
+     "RR_calf_joint": -1.5679462569683158
+    },
+    "velocities": {
+     "FL_hip_joint": -2.0597253761309396e-05,
+     "FL_thigh_joint": -0.011323768420240334,
+     "FL_calf_joint": 0.0004927892074158068,
+     "FR_hip_joint": 1.898537872593242e-05,
+     "FR_thigh_joint": -0.011323698438395329,
+     "FR_calf_joint": 0.0004948969179689383,
+     "RL_hip_joint": 1.5655146541641423e-05,
+     "RL_thigh_joint": -0.005382659374840955,
+     "RL_calf_joint": -0.010488642335276133,
+     "RR_hip_joint": -1.4253570613790589e-05,
+     "RR_thigh_joint": -0.0053850081422954195,
+     "RR_calf_joint": -0.010488231683155375
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.001357775614037493,
+     "FL_thigh_joint": -0.04598425955698815,
+     "FL_calf_joint": 0.002554234063978811,
+     "FR_hip_joint": -0.0013588993572568597,
+     "FR_thigh_joint": -0.04598340654883515,
+     "FR_calf_joint": 0.0025572902825672372,
+     "RL_hip_joint": -0.0008981899050137798,
+     "RL_thigh_joint": -0.02138282194043839,
+     "RL_calf_joint": -0.04332062065910236,
+     "RR_hip_joint": 0.0009021193084635115,
+     "RR_thigh_joint": -0.02138221704367993,
+     "RR_calf_joint": -0.04332026020873059
+    },
+    "efforts": {
+     "FL_hip_joint": -0.002277243468035749,
+     "FL_thigh_joint": 0.04068415910042352,
+     "FL_calf_joint": 5.7188602036372185,
+     "FR_hip_joint": 0.002421321050562616,
+     "FR_thigh_joint": 0.040697723847063855,
+     "FR_calf_joint": 5.718904451165817,
+     "RL_hip_joint": -0.09664220228194945,
+     "RL_thigh_joint": 0.2475848577840558,
+     "RL_calf_joint": 5.482867323421441,
+     "RR_hip_joint": 0.09649293795678662,
+     "RR_thigh_joint": 0.24789551176661714,
+     "RR_calf_joint": 5.483027618446025
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.8602922,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9995089449790192,
+     "y": -0.25462174525748565,
+     "z": 0.7831283491689909
+    },
+    "timestamp": 1797706512.8297687,
+    "simulation_time_s": 0.9450000000000007,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.911755,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.8805861,
+    "positions": {
+     "FL_hip_joint": 3.9115064865057194e-05,
+     "FL_thigh_joint": 0.7989118548419707,
+     "FL_calf_joint": -1.571463382835185,
+     "FR_hip_joint": -4.153267602825386e-05,
+     "FR_thigh_joint": 0.7989117008356501,
+     "FR_calf_joint": -1.5714638522757882,
+     "RL_hip_joint": 0.0016099654912593983,
+     "RL_thigh_joint": 0.7966284556204541,
+     "RL_calf_joint": -1.5690750967252634,
+     "RR_hip_joint": -0.0016074615814514138,
+     "RR_thigh_joint": 0.7966244689759966,
+     "RR_calf_joint": -1.5690771020599519
+    },
+    "velocities": {
+     "FL_hip_joint": 2.2495295154474645e-08,
+     "FL_thigh_joint": -0.010524532890964224,
+     "FL_calf_joint": 0.0004173938719324301,
+     "FR_hip_joint": -1.5093311578490086e-06,
+     "FR_thigh_joint": -0.010524213472391419,
+     "FR_calf_joint": 0.000418993466951381,
+     "RL_hip_joint": 1.1239793725491104e-06,
+     "RL_thigh_joint": -0.005020299061229287,
+     "RL_calf_joint": -0.009784411468867174,
+     "RR_hip_joint": 2.3869593220816714e-07,
+     "RR_thigh_joint": -0.005022481001492904,
+     "RR_calf_joint": -0.009784523637683534
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.000990970265620561,
+     "FL_thigh_joint": 0.048949295985416086,
+     "FL_calf_joint": -0.0037518644524539013,
+     "FR_hip_joint": 0.0009935624488690564,
+     "FR_thigh_joint": 0.04895343587855905,
+     "FR_calf_joint": -0.00376368020883433,
+     "RL_hip_joint": 0.0006351163330222676,
+     "RL_thigh_joint": 0.022375774882647192,
+     "RL_calf_joint": 0.0453101116412995,
+     "RR_hip_joint": -0.0006392205393979111,
+     "RR_thigh_joint": 0.02237862078492725,
+     "RR_calf_joint": 0.04530003877954414
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0023429752281143453,
+     "FL_thigh_joint": 0.13650792358905844,
+     "FL_calf_joint": 5.715100678632577,
+     "FR_hip_joint": 0.0024966216607564965,
+     "FR_thigh_joint": 0.1365188510257307,
+     "FR_calf_joint": 5.715130637219891,
+     "RL_hip_joint": -0.09660793525296185,
+     "RL_thigh_joint": 0.29331184629852736,
+     "RL_calf_joint": 5.571977139626509,
+     "RR_hip_joint": 0.09644987431322422,
+     "RR_thigh_joint": 0.2936408666624625,
+     "RR_calf_joint": 5.57213787726564
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.9119518,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9996810884044924,
+     "y": -0.25411037456357144,
+     "z": 0.7831335146340669
+    },
+    "timestamp": 1797706512.8808715,
+    "simulation_time_s": 1.0499999999999996,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706512.980642,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706512.9503944,
+    "positions": {
+     "FL_hip_joint": 3.9118386106433915e-05,
+     "FL_thigh_joint": 0.7988603350921725,
+     "FL_calf_joint": -1.5714613480134216,
+     "FR_hip_joint": -4.1543331496527194e-05,
+     "FR_thigh_joint": 0.7988601827594575,
+     "FR_calf_joint": -1.5714618097012067,
+     "RL_hip_joint": 0.0016099681875491594,
+     "RL_thigh_joint": 0.7966038770766132,
+     "RL_calf_joint": -1.5691230012241728,
+     "RR_hip_joint": -0.001607457516557421,
+     "RR_thigh_joint": 0.7965998795745739,
+     "RR_calf_joint": -1.569125007328864
+    },
+    "velocities": {
+     "FL_hip_joint": 6.642482753446804e-07,
+     "FL_thigh_joint": -0.010303949959644496,
+     "FL_calf_joint": 0.0004069643526648461,
+     "FR_hip_joint": -2.131093654667318e-06,
+     "FR_thigh_joint": -0.010303615238516261,
+     "FR_calf_joint": 0.00040851491630195804,
+     "RL_hip_joint": 5.392579522293766e-07,
+     "RL_thigh_joint": -0.004915708768189942,
+     "RL_calf_joint": -0.009580899781902451,
+     "RR_hip_joint": 8.12978798569933e-07,
+     "RR_thigh_joint": -0.0049178802845389336,
+     "RR_calf_joint": -0.009581053782437409
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.0010650113778627457,
+     "FL_thigh_joint": 0.05178531748213544,
+     "FL_calf_joint": -0.003936532279624316,
+     "FR_hip_joint": 0.0010676897391661555,
+     "FR_thigh_joint": 0.0517894923016371,
+     "FR_calf_joint": -0.003948680624148437,
+     "RL_hip_joint": 0.0006838146696814817,
+     "RL_thigh_joint": 0.023688544002492762,
+     "RL_calf_joint": 0.04797157193121393,
+     "RR_hip_joint": -0.0006881682884252172,
+     "RR_thigh_joint": 0.02369141409064568,
+     "RR_calf_joint": 0.04796129605742294
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0023470388636743587,
+     "FL_thigh_joint": 0.13967523077148147,
+     "FL_calf_joint": 5.714983657455134,
+     "FR_hip_joint": 0.002501016548642326,
+     "FR_thigh_joint": 0.1396859541842655,
+     "FR_calf_joint": 5.715013214728301,
+     "RL_hip_joint": -0.09660467335179919,
+     "RL_thigh_joint": 0.29482599934413106,
+     "RL_calf_joint": 5.574929795365405,
+     "RR_hip_joint": 0.09644626271149159,
+     "RR_thigh_joint": 0.29515584060205385,
+     "RR_calf_joint": 5.575090782984568
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706512.9813251,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9996865335009455,
+     "y": -0.2540876258234911,
+     "z": 0.7831337222534333
+    },
+    "timestamp": 1797706512.9508214,
+    "simulation_time_s": 1.0549999999999995,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706513.033688,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706513.0006962,
+    "positions": {
+     "FL_hip_joint": 3.9693635789710404e-05,
+     "FL_thigh_joint": 0.7980670859717004,
+     "FL_calf_joint": -1.5714319404847292,
+     "FR_hip_joint": -4.225452801877533e-05,
+     "FR_thigh_joint": 0.7980669916792652,
+     "FR_calf_joint": -1.571432297361846,
+     "RL_hip_joint": 0.0016094263916739343,
+     "RL_thigh_joint": 0.7962249294049093,
+     "RL_calf_joint": -1.5698620234214096,
+     "RR_hip_joint": -0.0016067790341833482,
+     "RR_thigh_joint": 0.7962206955798731,
+     "RR_calf_joint": -1.5698641070174428
+    },
+    "velocities": {
+     "FL_hip_joint": 6.325928464135844e-06,
+     "FL_thigh_joint": -0.003465433950000177,
+     "FL_calf_joint": 0.00010852776870884799,
+     "FR_hip_joint": -7.238645161697371e-06,
+     "FR_thigh_joint": -0.0034647964464517836,
+     "FR_calf_joint": 0.0001088666402401993,
+     "RL_hip_joint": -7.934190538364877e-06,
+     "RL_thigh_joint": -0.0016593230220022742,
+     "RL_calf_joint": -0.0032405607615453597,
+     "RR_hip_joint": 8.955892132132701e-06,
+     "RR_thigh_joint": -0.001661286604135531,
+     "RR_calf_joint": -0.003241683482350855
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.0017430543544634247,
+     "FL_thigh_joint": 0.07385665937707131,
+     "FL_calf_joint": -0.005198661058642529,
+     "FR_hip_joint": 0.0017455332568534487,
+     "FR_thigh_joint": 0.07385956798698601,
+     "FR_calf_joint": -0.005210442517864067,
+     "RL_hip_joint": 0.0011367476188102188,
+     "RL_thigh_joint": 0.033996944742707313,
+     "RL_calf_joint": 0.06893837502090605,
+     "RR_hip_joint": -0.001143227379433398,
+     "RR_thigh_joint": 0.03399892705066421,
+     "RR_calf_joint": 0.0689295144296409
+    },
+    "efforts": {
+     "FL_hip_joint": -0.002418147308593955,
+     "FL_thigh_joint": 0.17214815495352043,
+     "FL_calf_joint": 5.713990305308218,
+     "FR_hip_joint": 0.0025771425500697143,
+     "FR_thigh_joint": 0.17215281338079266,
+     "FR_calf_joint": 5.7140170603057365,
+     "RL_hip_joint": -0.09652131639072452,
+     "RL_thigh_joint": 0.3103900779082358,
+     "RL_calf_joint": 5.605330671137079,
+     "RR_hip_joint": 0.09635655855248165,
+     "RR_thigh_joint": 0.31073784919158937,
+     "RR_calf_joint": 5.605502344421874
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706513.034682,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9997475322957892,
+     "y": -0.2536510454848451,
+     "z": 0.7831370579974519
+    },
+    "timestamp": 1797706513.0010142,
+    "simulation_time_s": 1.169999999999997,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706513.090639,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706513.0609872,
+    "positions": {
+     "FL_hip_joint": 3.972475203930399e-05,
+     "FL_thigh_joint": 0.798051317788974,
+     "FL_calf_joint": -1.571431462727047,
+     "FR_hip_joint": -4.229009405770933e-05,
+     "FR_thigh_joint": 0.798051226729446,
+     "FR_calf_joint": -1.5714318181404723,
+     "RL_hip_joint": 0.0016093860141372716,
+     "RL_thigh_joint": 0.7962173767457205,
+     "RL_calf_joint": -1.5698767768596,
+     "RR_hip_joint": -0.0016067336247831865,
+     "RR_thigh_joint": 0.7962131331340935,
+     "RR_calf_joint": -1.5698788662429133
+    },
+    "velocities": {
+     "FL_hip_joint": 6.223249918717099e-06,
+     "FL_thigh_joint": -0.0031536365452944316,
+     "FL_calf_joint": 9.55515364807439e-05,
+     "FR_hip_joint": -7.113207786800472e-06,
+     "FR_thigh_joint": -0.0031529899638503586,
+     "FR_calf_joint": 9.584427475902864e-05,
+     "RL_hip_joint": -8.075507332550028e-06,
+     "RL_thigh_joint": -0.00151053183775621,
+     "RL_calf_joint": -0.0029506876381083227,
+     "RR_hip_joint": 9.081880032356397e-06,
+     "RR_thigh_joint": -0.0015124891559088083,
+     "RR_calf_joint": -0.0029518450940906552
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.0017330194717786185,
+     "FL_thigh_joint": 0.07319470322747179,
+     "FL_calf_joint": -0.005140769732207673,
+     "FR_hip_joint": 0.0017354169235517247,
+     "FR_thigh_joint": 0.07319749930418595,
+     "FR_calf_joint": -0.005152270651251456,
+     "RL_hip_joint": 0.00113059285613204,
+     "RL_thigh_joint": 0.03369633036185604,
+     "RL_calf_joint": 0.06833255441318897,
+     "RR_hip_joint": -0.0011370243919976986,
+     "RR_thigh_joint": 0.033698234329342824,
+     "RR_calf_joint": 0.06832394940701647
+    },
+    "efforts": {
+     "FL_hip_joint": -0.002419573718167439,
+     "FL_thigh_joint": 0.1719612456882852,
+     "FL_calf_joint": 5.714012599934793,
+     "FR_hip_joint": 0.002578703552096704,
+     "FR_thigh_joint": 0.17196560156535845,
+     "FR_calf_joint": 5.7140394557464775,
+     "RL_hip_joint": -0.09651797835720588,
+     "RL_thigh_joint": 0.31030321639158376,
+     "RL_calf_joint": 5.605164677520491,
+     "RR_hip_joint": 0.0963530066982081,
+     "RR_thigh_joint": 0.3106517403051491,
+     "RR_calf_joint": 5.6053369788071805
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706513.092293,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9997476549112015,
+     "y": -0.25363668400112377,
+     "z": 0.7831371286018255
+    },
+    "timestamp": 1797706513.0611985,
+    "simulation_time_s": 1.174999999999997,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706513.145571,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706513.115626,
+    "positions": {
+     "FL_hip_joint": 4.009095414099489e-05,
+     "FL_thigh_joint": 0.7980467525361162,
+     "FL_calf_joint": -1.5714347609984207,
+     "FR_hip_joint": -4.273153379162808e-05,
+     "FR_thigh_joint": 0.7980467396293631,
+     "FR_calf_joint": -1.5714351285162778,
+     "RL_hip_joint": 0.0016084825026504782,
+     "RL_thigh_joint": 0.7962147076636683,
+     "RL_calf_joint": -1.5698827312031096,
+     "RR_hip_joint": -0.0016057363673697834,
+     "RR_thigh_joint": 0.7962102536234165,
+     "RR_calf_joint": -1.56988497967072
+    },
+    "velocities": {
+     "FL_hip_joint": -3.486727667397668e-07,
+     "FL_thigh_joint": 0.002278159106566955,
+     "FL_calf_joint": -0.00011999163132449283,
+     "FR_hip_joint": -2.011736353814217e-07,
+     "FR_thigh_joint": 0.0022788952211828446,
+     "FR_calf_joint": -0.00012035273776331012,
+     "RL_hip_joint": -7.281605565615648e-06,
+     "RL_thigh_joint": 0.0010843310309146589,
+     "RL_calf_joint": 0.0021071149225200415,
+     "RR_hip_joint": 8.01830130646877e-06,
+     "RR_thigh_joint": 0.001082436292549638,
+     "RR_calf_joint": 0.0021055023305174966
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.0010167560989664537,
+     "FL_thigh_joint": 0.03958639802034014,
+     "FL_calf_joint": -0.0025820899544442,
+     "FR_hip_joint": 0.0010169358711102916,
+     "FR_thigh_joint": 0.03958663110468308,
+     "FR_calf_joint": -0.002585529113702023,
+     "RL_hip_joint": 0.0006683157961493436,
+     "RL_thigh_joint": 0.018266631732576144,
+     "RL_calf_joint": 0.03708533366207689,
+     "RR_hip_joint": -0.0006719238204819789,
+     "RR_thigh_joint": 0.01826678630803613,
+     "RR_calf_joint": 0.037083417116122064
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0024059214738067383,
+     "FL_thigh_joint": 0.1466244489714915,
+     "FL_calf_joint": 5.715301887032745,
+     "FR_hip_joint": 0.0025675372683726886,
+     "FR_thigh_joint": 0.14662209445537805,
+     "FR_calf_joint": 5.715332881705762,
+     "RL_hip_joint": -0.09646646166684274,
+     "RL_thigh_joint": 0.298239737870561,
+     "RL_calf_joint": 5.581712333352334,
+     "RR_hip_joint": 0.09629744374831152,
+     "RR_thigh_joint": 0.2986047767267298,
+     "RR_calf_joint": 5.581899591297327
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706513.146685,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9997094806926363,
+     "y": -0.25343528130426457,
+     "z": 0.7831374412693414
+    },
+    "timestamp": 1797706513.1158733,
+    "simulation_time_s": 1.2849999999999946,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706513.205472,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706513.1753154,
+    "positions": {
+     "FL_hip_joint": 4.008714867360046e-05,
+     "FL_thigh_joint": 0.7980589439837174,
+     "FL_calf_joint": -1.5714353900296436,
+     "FR_hip_joint": -4.2730442201296934e-05,
+     "FR_thigh_joint": 0.7980589347548871,
+     "FR_calf_joint": -1.5714357594133548,
+     "RL_hip_joint": 0.0016084469558379224,
+     "RL_thigh_joint": 0.7962205123281325,
+     "RL_calf_joint": -1.5698714486348229,
+     "RR_hip_joint": -0.0016056971771640047,
+     "RR_thigh_joint": 0.7962160488128829,
+     "RR_calf_joint": -1.5698737051968819
+    },
+    "velocities": {
+     "FL_hip_joint": -7.610934788852871e-07,
+     "FL_thigh_joint": 0.0024382895202142017,
+     "FL_calf_joint": -0.00012580624459840786,
+     "FR_hip_joint": 2.1831806622974867e-07,
+     "FR_thigh_joint": 0.002439025104784108,
+     "FR_calf_joint": -0.00012617941538618958,
+     "RL_hip_joint": -7.109362511158633e-06,
+     "RL_thigh_joint": 0.0011609328928306561,
+     "RL_calf_joint": 0.0022565136573552114,
+     "RR_hip_joint": 7.838041155752014e-06,
+     "RR_thigh_joint": 0.0011590378932820717,
+     "RR_calf_joint": 0.0022548947676071184
+    },
+    "accelerations": {
+     "FL_hip_joint": -0.0009709083492861481,
+     "FL_thigh_joint": 0.03758724318576867,
+     "FL_calf_joint": -0.002436446954305893,
+     "FR_hip_joint": 0.0009709923488951944,
+     "FR_thigh_joint": 0.03758737545058466,
+     "FR_calf_joint": -0.0024395122543410253,
+     "RL_hip_joint": 0.0006384776095949007,
+     "RL_thigh_joint": 0.017346695778655885,
+     "RL_calf_joint": 0.0352196588970628,
+     "RR_hip_joint": -0.0006419114902787015,
+     "RR_thigh_joint": 0.01734678331746764,
+     "RR_calf_joint": 0.03521803313117289
+    },
+    "efforts": {
+     "FL_hip_joint": -0.002403365211859255,
+     "FL_thigh_joint": 0.14486995525218338,
+     "FL_calf_joint": 5.715380838030282,
+     "FR_hip_joint": 0.0025650990693099735,
+     "FR_thigh_joint": 0.1448673072193523,
+     "FR_calf_joint": 5.715412044991037,
+     "RL_hip_joint": -0.096465260525635,
+     "RL_thigh_joint": 0.2974026854262779,
+     "RL_calf_joint": 5.580082921636169,
+     "RR_hip_joint": 0.09629607223434819,
+     "RR_thigh_joint": 0.2977684823382517,
+     "RR_calf_joint": 5.5802708620050065
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706513.206115,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.999706222081256,
+     "y": -0.25343142607714236,
+     "z": 0.7831374004115147
+    },
+    "timestamp": 1797706513.1756213,
+    "simulation_time_s": 1.2899999999999945,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706513.2566028,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706513.2256486,
+    "positions": {
+     "FL_hip_joint": 3.95356347888892e-05,
+     "FL_thigh_joint": 0.7984255612883286,
+     "FL_calf_joint": -1.5714521254596108,
+     "FR_hip_joint": -4.223371558012215e-05,
+     "FR_thigh_joint": 0.7984256262651415,
+     "FR_calf_joint": -1.5714525361661111,
+     "RL_hip_joint": 0.0016079463924757755,
+     "RL_thigh_joint": 0.7963954039055192,
+     "RL_calf_joint": -1.5695311118911555,
+     "RR_hip_joint": -0.001605125660051563,
+     "RR_thigh_joint": 0.7963907395237249,
+     "RR_calf_joint": -1.5695335367560226
+    },
+    "velocities": {
+     "FL_hip_joint": -9.056074323943724e-06,
+     "FL_thigh_joint": 0.0038915233468654513,
+     "FL_calf_joint": -0.00016665042900903686,
+     "FR_hip_joint": 8.512441465186133e-06,
+     "FR_thigh_joint": 0.003892189544702966,
+     "FR_calf_joint": -0.0001669831103932458,
+     "RL_hip_joint": -2.4522169680331556e-06,
+     "RL_thigh_joint": 0.001858290953702653,
+     "RL_calf_joint": 0.003617706062271913,
+     "RR_hip_joint": 3.107665133106291e-06,
+     "RR_thigh_joint": 0.0018563522843260182,
+     "RR_calf_joint": 0.003616175934898439
+    },
+    "accelerations": {
+     "FL_hip_joint": -4.0117440658349324e-05,
+     "FL_thigh_joint": -0.001532760739671346,
+     "FL_calf_joint": 0.00032032972447382235,
+     "FR_hip_joint": 3.887482480813276e-05,
+     "FR_thigh_joint": -0.0015340154555403274,
+     "FR_calf_joint": 0.00032326114086345115,
+     "RL_hip_joint": 3.079509616910059e-05,
+     "RL_thigh_joint": -0.0006654191905894891,
+     "RL_calf_joint": -0.0013303422155956923,
+     "RR_hip_joint": -3.0765115131003995e-05,
+     "RR_thigh_joint": -0.0006662317019276998,
+     "RR_calf_joint": -0.001327576690044907
+    },
+    "efforts": {
+     "FL_hip_joint": -0.002322547409864861,
+     "FL_thigh_joint": 0.10802247968616115,
+     "FL_calf_joint": 5.716942423833463,
+     "FR_hip_joint": 0.002487499269225364,
+     "FR_thigh_joint": 0.10801419233618198,
+     "FR_calf_joint": 5.7169768705854835,
+     "RL_hip_joint": -0.09646140109645607,
+     "RL_thigh_joint": 0.27980581805365173,
+     "RL_calf_joint": 5.545819263863685,
+     "RR_hip_joint": 0.09628842283943534,
+     "RR_thigh_joint": 0.28018787080324703,
+     "RR_calf_joint": 5.546020348737249
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706513.256959,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9996195918241932,
+     "y": -0.253449133752868,
+     "z": 0.7831358871384048
+    },
+    "timestamp": 1797706513.2259533,
+    "simulation_time_s": 1.3949999999999922,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706513.3160589,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706513.284971,
+    "positions": {
+     "FL_hip_joint": 3.948870861857892e-05,
+     "FL_thigh_joint": 0.7984449542002421,
+     "FL_calf_joint": -1.571452951660841,
+     "FR_hip_joint": -4.218953584528643e-05,
+     "FR_thigh_joint": 0.7984450224829962,
+     "FR_calf_joint": -1.5714533639674095,
+     "RL_hip_joint": 0.0016079352931172998,
+     "RL_thigh_joint": 0.7964046653268271,
+     "RL_calf_joint": -1.569513081528623,
+     "RR_hip_joint": -0.0016051112803969784,
+     "RR_thigh_joint": 0.7963999912357894,
+     "RR_calf_joint": -1.56951551398477
+    },
+    "velocities": {
+     "FL_hip_joint": -9.38523406205567e-06,
+     "FL_thigh_joint": 0.003878582382699135,
+     "FL_calf_joint": -0.0001652402460642318,
+     "FR_hip_joint": 8.835946967143599e-06,
+     "FR_thigh_joint": 0.0038792435709483855,
+     "FR_calf_joint": -0.00016556025967302314,
+     "RL_hip_joint": -2.2198716951414097e-06,
+     "RL_thigh_joint": 0.0018522842615827713,
+     "RL_calf_joint": 0.0036060725065266185,
+     "RR_hip_joint": 2.8759309169571966e-06,
+     "RR_thigh_joint": 0.001850342412921393,
+     "RR_calf_joint": 0.0036045542505180536
+    },
+    "accelerations": {
+     "FL_hip_joint": -2.827562305185438e-06,
+     "FL_thigh_joint": -0.0030417297747078464,
+     "FL_calf_joint": 0.00042239487996198477,
+     "FR_hip_joint": 1.5597228735231283e-06,
+     "FR_thigh_joint": -0.003043012868673145,
+     "FR_calf_joint": 0.00042549919362500077,
+     "RL_hip_joint": 6.383038920532158e-06,
+     "RL_thigh_joint": -0.0013605616054164216,
+     "RL_calf_joint": -0.002741392658009545,
+     "RR_hip_joint": -6.217326459889705e-06,
+     "RR_thigh_joint": -0.0013613918551200754,
+     "RR_calf_joint": -0.0027385137788087377
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0023178016413896896,
+     "FL_thigh_joint": 0.10649843387369733,
+     "FL_calf_joint": 5.717003288913906,
+     "FR_hip_joint": 0.0024829482860162125,
+     "FR_thigh_joint": 0.10648990473948527,
+     "FR_calf_joint": 5.717037808840857,
+     "RL_hip_joint": -0.09646207024673834,
+     "RL_thigh_joint": 0.27907718646426605,
+     "RL_calf_joint": 5.544400420981077,
+     "RR_hip_joint": 0.09628889361229515,
+     "RR_thigh_joint": 0.2794600303546977,
+     "RR_calf_joint": 5.544602060807315
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706513.3161778,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9996149013672712,
+     "y": -0.25345426007452126,
+     "z": 0.7831357868415336
+    },
+    "timestamp": 1797706513.285205,
+    "simulation_time_s": 1.3999999999999921,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706513.365608,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706513.335633,
+    "positions": {
+     "FL_hip_joint": 3.8214383135991036e-05,
+     "FL_thigh_joint": 0.7987916745358875,
+     "FL_calf_joint": -1.571466973911776,
+     "FR_hip_joint": -4.098153084858451e-05,
+     "FR_thigh_joint": 0.7987918064150855,
+     "FR_calf_joint": -1.5714674014325887,
+     "RL_hip_joint": 0.001607939207743852,
+     "RL_thigh_joint": 0.7965704402808067,
+     "RL_calf_joint": -1.5691903446916933,
+     "RR_hip_joint": -0.0016050433317738322,
+     "RR_thigh_joint": 0.7965655585938056,
+     "RR_calf_joint": -1.569192920702719
+    },
+    "velocities": {
+     "FL_hip_joint": -1.387123701845886e-05,
+     "FL_thigh_joint": 0.0025037384098839845,
+     "FL_calf_joint": -9.513510476013269e-05,
+     "FR_hip_joint": 1.315617202968948e-05,
+     "FR_thigh_joint": 0.002504296984135565,
+     "FR_calf_joint": -9.510705214815321e-05,
+     "RL_hip_joint": 1.7535499910759755e-06,
+     "RL_thigh_joint": 0.0011990740858558383,
+     "RL_calf_joint": 0.002334016149845748,
+     "RR_hip_joint": -1.0296957128655529e-06,
+     "RR_thigh_joint": 0.0011970669695405244,
+     "RR_calf_joint": 0.002332791030681159
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.0005118531391641312,
+     "FL_thigh_joint": -0.022886706171966864,
+     "FL_calf_joint": 0.0016895525315021587,
+     "FR_hip_joint": -0.0005129470525471191,
+     "FR_thigh_joint": -0.022887909719301547,
+     "FR_calf_joint": 0.0016938601490608107,
+     "RL_hip_joint": -0.0003316482282897937,
+     "RL_thigh_joint": -0.01051231533976349,
+     "RL_calf_joint": -0.021319194087027427,
+     "RR_hip_joint": 0.0003336385786472107,
+     "RR_thigh_joint": -0.010513093840060606,
+     "RR_calf_joint": -0.02131581027325069
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0022144166026558942,
+     "FL_thigh_joint": 0.0846623566577538,
+     "FL_calf_joint": 5.717817533519281,
+     "FR_hip_joint": 0.0023844703350106027,
+     "FR_thigh_joint": 0.08464921613500197,
+     "FR_calf_joint": 5.717851692818362,
+     "RL_hip_joint": -0.09648553243682345,
+     "RL_thigh_joint": 0.26861788488281096,
+     "RL_calf_joint": 5.524038905080579,
+     "RR_hip_joint": 0.09630768286171984,
+     "RR_thigh_joint": 0.2690176392774893,
+     "RR_calf_joint": 5.524250690172713
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  },
+  {
+   "t": 1797706513.366198,
+   "tag": "g1_pos",
+   "msg": {
+    "source_type": "sim",
+    "type": "position",
+    "position": {
+     "x": 0.9995151078118999,
+     "y": -0.25362934634078316,
+     "z": 0.7831333415092643
+    },
+    "timestamp": 1797706513.33602,
+    "simulation_time_s": 1.50499999999999,
+    "stream_instance_id": "id-d3be338a",
+    "session_id": "id-d3be338a"
+   }
+  },
+  {
+   "t": 1797706513.4243279,
+   "tag": "go2_joints",
+   "msg": {
+    "source_type": "sim",
+    "timestamp": 1797706513.395014,
+    "positions": {
+     "FL_hip_joint": 3.814456433617711e-05,
+     "FL_thigh_joint": 0.7988036979618034,
+     "FL_calf_joint": -1.5714674274023446,
+     "FR_hip_joint": -4.091532951798567e-05,
+     "FR_thigh_joint": 0.7988038326137475,
+     "FR_calf_joint": -1.5714678546971048,
+     "RL_hip_joint": 0.0016079486237000214,
+     "RL_thigh_joint": 0.7965761997880647,
+     "RL_calf_joint": -1.5691791341345238,
+     "RR_hip_joint": -0.0016050491039373783,
+     "RR_thigh_joint": 0.7965713080525566,
+     "RR_calf_joint": -1.5691817162035262
+    },
+    "velocities": {
+     "FL_hip_joint": -1.396375996278489e-05,
+     "FL_thigh_joint": 0.0024046851831880434,
+     "FL_calf_joint": -9.069811371914306e-05,
+     "FR_hip_joint": 1.3240266119768075e-05,
+     "FR_thigh_joint": 0.002405239732411149,
+     "FR_calf_joint": -9.065290323580256e-05,
+     "RL_hip_joint": 1.8831912338788658e-06,
+     "RL_thigh_joint": 0.00115190145159989,
+     "RL_calf_joint": 0.002242111433899198,
+     "RR_hip_joint": -1.1544327092545748e-06,
+     "RR_thigh_joint": 0.0011498917501988424,
+     "RR_calf_joint": 0.002240899838558774
+    },
+    "accelerations": {
+     "FL_hip_joint": 0.0005228633635372404,
+     "FL_thigh_joint": -0.023254137362172855,
+     "FL_calf_joint": 0.0017086562907877578,
+     "FR_hip_joint": -0.000523923329758702,
+     "FR_thigh_joint": -0.023255312085446178,
+     "FR_calf_joint": 0.00171292177699911,
+     "RL_hip_joint": -0.00033894774764675617,
+     "RL_thigh_joint": -0.010682493727202313,
+     "RL_calf_joint": -0.021664694046904742,
+     "RR_hip_joint": 0.0003409744975524376,
+     "RR_thigh_joint": -0.01068325441095297,
+     "RR_calf_joint": -0.021661359602461516
+    },
+    "efforts": {
+     "FL_hip_joint": -0.0022096355660487094,
+     "FL_thigh_joint": 0.08414829875389643,
+     "FL_calf_joint": 5.717833588465876,
+     "FR_hip_joint": 0.002379954818736934,
+     "FR_thigh_joint": 0.08413495554679785,
+     "FR_calf_joint": 5.717867649867833,
+     "RL_hip_joint": -0.09648687376457757,
+     "RL_thigh_joint": 0.26837036078050147,
+     "RL_calf_joint": 5.523557494586234,
+     "RR_hip_joint": 0.09630877808070712,
+     "RR_thigh_joint": 0.268770931322164,
+     "RR_calf_joint": 5.523769701064121
+    },
+    "source_subtype": "mujoco",
+    "stream_instance_id": "id-d3be338a",
+    "applied_position_targets": {},
+    "session_id": "cyberwave_sim_5b13e3a4"
+   }
+  }
+ ]
+}

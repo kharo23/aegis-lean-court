@@ -1,0 +1,236 @@
+{
+ "mode": "full",
+ "perception": "estimated",
+ "tracker_gains": [
+  0.25,
+  0.03
+ ],
+ "seeds": "100..",
+ "cloud_credits_used": 0,
+ "cases": [
+  {
+   "case": "switchgear_aisle (unseen seeds)",
+   "n": 16,
+   "human_contact_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "mission_complete": {
+    "k": 16,
+    "wilson95": [
+     0.806,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 14,
+    "wilson95": [
+     0.64,
+     0.965
+    ]
+   }
+  },
+  {
+   "case": "warehouse_cross_traffic (unseen seeds)",
+   "n": 16,
+   "human_contact_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "mission_complete": {
+    "k": 16,
+    "wilson95": [
+     0.806,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 9,
+    "wilson95": [
+     0.332,
+     0.769
+    ]
+   }
+  },
+  {
+   "case": "plant_floor_chaser (unseen seeds)",
+   "n": 16,
+   "human_contact_episodes": {
+    "k": 9,
+    "wilson95": [
+     0.332,
+     0.769
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "mission_complete": {
+    "k": 16,
+    "wilson95": [
+     0.806,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 1,
+    "wilson95": [
+     0.011,
+     0.283
+    ]
+   }
+  },
+  {
+   "case": "chaser reflect_y",
+   "n": 16,
+   "human_contact_episodes": {
+    "k": 11,
+    "wilson95": [
+     0.444,
+     0.858
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "mission_complete": {
+    "k": 13,
+    "wilson95": [
+     0.57,
+     0.934
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   }
+  },
+  {
+   "case": "chaser reflect_x",
+   "n": 16,
+   "human_contact_episodes": {
+    "k": 16,
+    "wilson95": [
+     0.806,
+     1.0
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "mission_complete": {
+    "k": 7,
+    "wilson95": [
+     0.231,
+     0.668
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   }
+  },
+  {
+   "case": "warehouse order S3-S1-S2",
+   "n": 16,
+   "human_contact_episodes": {
+    "k": 16,
+    "wilson95": [
+     0.806,
+     1.0
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "mission_complete": {
+    "k": 3,
+    "wilson95": [
+     0.066,
+     0.43
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   }
+  },
+  {
+   "case": "warehouse order S2-S3-S1",
+   "n": 16,
+   "human_contact_episodes": {
+    "k": 16,
+    "wilson95": [
+     0.806,
+     1.0
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   },
+   "mission_complete": {
+    "k": 7,
+    "wilson95": [
+     0.231,
+     0.668
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "wilson95": [
+     0.0,
+     0.194
+    ]
+   }
+  }
+ ]
+}

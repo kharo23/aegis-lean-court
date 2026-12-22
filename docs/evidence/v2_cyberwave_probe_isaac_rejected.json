@@ -1,0 +1,32 @@
+{
+ "started_utc": "2026-12-19T19:00:09.891026+00:00",
+ "max_sim_seconds": 240.0,
+ "credit_cap": 0.5,
+ "backend": "isaac",
+ "steps": {},
+ "errors": {
+  "fatal": {
+   "type": "SimulationBackendError",
+   "msg": "Failed to start simulation for environment id-c019d778: This environment cannot run on the Isaac Sim backend. [simulation_backend_incompatible] (HTTP 409)\n  - Scene bundle for the current environment revision is missing.\n  - corridor_override_sign: Twin does not enable the 'isaac' backend.\n  - isolation_breaker_button: Twin does not enable the 'isaac' backend.\n  - human_operator_g1: Twin does not enable the 'isaac' backend.",
+   "tb": "-packages/cyberwave/managers/simulations.py\", line 486, in start\n    self._raise_api_error(\n  File \"<repo>/.venv/lib/python3.12/site-packages/cyberwave/managers/simulations.py\", line 404, in _raise_api_error\n    raise SimulationBackendError(\ncyberwave.exceptions.SimulationBackendError: Failed to start simulation for environment id-c019d778: This environment cannot run on the Isaac Sim backend. [simulation_backend_incompatible] (HTTP 409)\n  - Scene bundle for the current environment revision is missing.\n  - corridor_override_sign: Twin does not enable the 'isaac' backend.\n  - isolation_breaker_button: Twin does not enable the 'isaac' backend.\n  - human_operator_g1: Twin does not enable the 'isaac' backend.\n"
+  }
+ },
+ "environment_id": "id-c019d778",
+ "twins": {
+  "go2": "id-7a58b87b",
+  "g1": "id-c37e8021",
+  "go2_class": "LocomoteJointCameraTwin"
+ },
+ "active_after_stop": "None",
+ "stop_status": "none_active",
+ "wall_seconds": 11.3,
+ "estimated_credits": 0.009,
+ "raw_message_count": 0,
+ "first_message_per_stream": {},
+ "raw_sample": [],
+ "counts_by_stream_and_source": {},
+ "position_series": {
+  "go2_pos": [],
+  "g1_pos": []
+ }
+}

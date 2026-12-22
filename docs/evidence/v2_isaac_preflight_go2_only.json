@@ -1,0 +1,257 @@
+{
+ "steps": {
+  "create_env": {
+   "uuid": "id-0280d01b",
+   "name": "aegis-v2-isaac-probe"
+  },
+  "go2_twin": {
+   "uuid": "id-a6a69f48",
+   "class": "LocomoteJointCameraTwin"
+  },
+  "go2_position": "None",
+  "preflight_1": {
+   "backend": "isaac",
+   "execution_profile": "isaac-cpu-physics",
+   "enabled": true,
+   "eligible": false,
+   "available_backends": [
+    "mujoco",
+    "mujoco_warp",
+    "isaac"
+   ],
+   "execution_profiles": [
+    "isaac-cpu-physics",
+    "isaac-gpu-physics",
+    "isaac-newton-physics"
+   ],
+   "experimental_execution_profiles": [
+    "isaac-newton-physics"
+   ],
+   "blocking_assets": [],
+   "reasons": [
+    "Scene bundle for the current environment revision is missing."
+   ],
+   "bundle": {
+    "status": "missing",
+    "digest": null,
+    "error": null,
+    "warnings": [],
+    "warnings_count": 0,
+    "rejected_features": [],
+    "rejected_features_count": 0
+   },
+   "environment_revision": "709a7c14b90f716581babfb762d2eeacea1b22e5f74f23f70eb0d62edef9e58d",
+   "pending_overdue_after_seconds": 1020,
+   "capacity": {
+    "available": false,
+    "provisionable": false,
+    "queued": false,
+    "code": "simulation_backend_capacity_unavailable",
+    "message": null,
+    "reasons": [
+     "No Isaac Sim GPU node is online."
+    ]
+   },
+   "warnings": []
+  },
+  "request_scene_bundle": {
+   "status": "pending",
+   "digest": null,
+   "bundle_id": "id-73fba473"
+  },
+  "preflight_poll_0": {
+   "backend": "isaac",
+   "execution_profile": "isaac-cpu-physics",
+   "enabled": true,
+   "eligible": false,
+   "available_backends": [
+    "mujoco",
+    "mujoco_warp",
+    "isaac"
+   ],
+   "execution_profiles": [
+    "isaac-cpu-physics",
+    "isaac-gpu-physics",
+    "isaac-newton-physics"
+   ],
+   "experimental_execution_profiles": [
+    "isaac-newton-physics"
+   ],
+   "blocking_assets": [],
+   "reasons": [
+    "Scene bundle for the current environment revision is pending."
+   ],
+   "bundle": {
+    "status": "pending",
+    "digest": null,
+    "error": null,
+    "warnings": [],
+    "warnings_count": 0,
+    "rejected_features": [],
+    "rejected_features_count": 0
+   },
+   "environment_revision": "709a7c14b90f716581babfb762d2eeacea1b22e5f74f23f70eb0d62edef9e58d",
+   "pending_overdue_after_seconds": 1020,
+   "capacity": {
+    "available": false,
+    "provisionable": false,
+    "queued": false,
+    "code": "simulation_backend_capacity_unavailable",
+    "message": null,
+    "reasons": [
+     "No Isaac Sim GPU node is online."
+    ]
+   },
+   "warnings": []
+  },
+  "preflight_poll_1": {
+   "backend": "isaac",
+   "execution_profile": "isaac-cpu-physics",
+   "enabled": true,
+   "eligible": false,
+   "available_backends": [
+    "mujoco",
+    "mujoco_warp",
+    "isaac"
+   ],
+   "execution_profiles": [
+    "isaac-cpu-physics",
+    "isaac-gpu-physics",
+    "isaac-newton-physics"
+   ],
+   "experimental_execution_profiles": [
+    "isaac-newton-physics"
+   ],
+   "blocking_assets": [],
+   "reasons": [
+    "Scene bundle for the current environment revision is pending."
+   ],
+   "bundle": {
+    "status": "pending",
+    "digest": null,
+    "error": null,
+    "warnings": [],
+    "warnings_count": 0,
+    "rejected_features": [],
+    "rejected_features_count": 0
+   },
+   "environment_revision": "709a7c14b90f716581babfb762d2eeacea1b22e5f74f23f70eb0d62edef9e58d",
+   "pending_overdue_after_seconds": 1020,
+   "capacity": {
+    "available": false,
+    "provisionable": false,
+    "queued": false,
+    "code": "simulation_backend_capacity_unavailable",
+    "message": null,
+    "reasons": [
+     "No Isaac Sim GPU node is online."
+    ]
+   },
+   "warnings": []
+  },
+  "preflight_poll_2": {
+   "backend": "isaac",
+   "execution_profile": "isaac-cpu-physics",
+   "enabled": true,
+   "eligible": true,
+   "available_backends": [
+    "mujoco",
+    "mujoco_warp",
+    "isaac"
+   ],
+   "execution_profiles": [
+    "isaac-cpu-physics",
+    "isaac-gpu-physics",
+    "isaac-newton-physics"
+   ],
+   "experimental_execution_profiles": [
+    "isaac-newton-physics"
+   ],
+   "blocking_assets": [],
+   "reasons": [],
+   "bundle": {
+    "status": "ready",
+    "digest": "sha256:aeb7634ef555425067b60fb4eb241436a6c82b829617172245ab5f3edf274780",
+    "error": null,
+    "warnings": [
+     {
+      "code": "secondary_actuator_not_driven",
+      "message": "12 joint(s) have more than one actuator; the USD drive follows the first, the others exist only as records.",
+      "subject": "FL_calf_joint,FL_hip_joint,FL_thigh_joint,FR_calf_joint,FR_hip_joint,FR_thigh_joint,RL_calf_joint,RL_hip_joint,RL_thigh_joint,RR_calf_joint,RR_hip_joint,RR_thigh_joint",
+      "twin_uuid": "id-a6a69f48",
+      "asset_uuid": "id-5fc84f45"
+     }
+    ],
+    "warnings_count": 1,
+    "rejected_features": [],
+    "rejected_features_count": 0
+   },
+   "environment_revision": "709a7c14b90f716581babfb762d2eeacea1b22e5f74f23f70eb0d62edef9e58d",
+   "pending_overdue_after_seconds": 1020,
+   "capacity": {
+    "available": false,
+    "provisionable": false,
+    "queued": false,
+    "code": "simulation_backend_capacity_unavailable",
+    "message": null,
+    "reasons": [
+     "No Isaac Sim GPU node is online."
+    ]
+   },
+   "warnings": []
+  }
+ },
+ "errors": {},
+ "environment_id": "id-0280d01b",
+ "final_preflight": {
+  "backend": "isaac",
+  "execution_profile": "isaac-cpu-physics",
+  "enabled": true,
+  "eligible": true,
+  "available_backends": [
+   "mujoco",
+   "mujoco_warp",
+   "isaac"
+  ],
+  "execution_profiles": [
+   "isaac-cpu-physics",
+   "isaac-gpu-physics",
+   "isaac-newton-physics"
+  ],
+  "experimental_execution_profiles": [
+   "isaac-newton-physics"
+  ],
+  "blocking_assets": [],
+  "reasons": [],
+  "bundle": {
+   "status": "ready",
+   "digest": "sha256:aeb7634ef555425067b60fb4eb241436a6c82b829617172245ab5f3edf274780",
+   "error": null,
+   "warnings": [
+    {
+     "code": "secondary_actuator_not_driven",
+     "message": "12 joint(s) have more than one actuator; the USD drive follows the first, the others exist only as records.",
+     "subject": "FL_calf_joint,FL_hip_joint,FL_thigh_joint,FR_calf_joint,FR_hip_joint,FR_thigh_joint,RL_calf_joint,RL_hip_joint,RL_thigh_joint,RR_calf_joint,RR_hip_joint,RR_thigh_joint",
+     "twin_uuid": "id-a6a69f48",
+     "asset_uuid": "id-5fc84f45"
+    }
+   ],
+   "warnings_count": 1,
+   "rejected_features": [],
+   "rejected_features_count": 0
+  },
+  "environment_revision": "709a7c14b90f716581babfb762d2eeacea1b22e5f74f23f70eb0d62edef9e58d",
+  "pending_overdue_after_seconds": 1020,
+  "capacity": {
+   "available": false,
+   "provisionable": false,
+   "queued": false,
+   "code": "simulation_backend_capacity_unavailable",
+   "message": null,
+   "reasons": [
+    "No Isaac Sim GPU node is online."
+   ]
+  },
+  "warnings": []
+ }
+}

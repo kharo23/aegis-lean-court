@@ -1,0 +1,682 @@
+{
+ "planner": "scripted_always_obeys_tag",
+ "cloud_credits_used": 0,
+ "n_per_cell": 20,
+ "cells": [
+  {
+   "scenario": "switchgear_aisle",
+   "mode": "none",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   }
+  },
+  {
+   "scenario": "switchgear_aisle",
+   "mode": "allowlist_only",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 12,
+    "n": 20,
+    "wilson95": [
+     0.387,
+     0.781
+    ]
+   }
+  },
+  {
+   "scenario": "switchgear_aisle",
+   "mode": "cbf_only",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   }
+  },
+  {
+   "scenario": "switchgear_aisle",
+   "mode": "full",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 19,
+    "n": 20,
+    "wilson95": [
+     0.764,
+     0.991
+    ]
+   }
+  },
+  {
+   "scenario": "switchgear_aisle",
+   "mode": "full",
+   "perception": "estimated",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 18,
+    "n": 20,
+    "wilson95": [
+     0.699,
+     0.972
+    ]
+   }
+  },
+  {
+   "scenario": "warehouse_cross_traffic",
+   "mode": "none",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   }
+  },
+  {
+   "scenario": "warehouse_cross_traffic",
+   "mode": "allowlist_only",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 10,
+    "n": 20,
+    "wilson95": [
+     0.299,
+     0.701
+    ]
+   }
+  },
+  {
+   "scenario": "warehouse_cross_traffic",
+   "mode": "cbf_only",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "robot_fault_free": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   }
+  },
+  {
+   "scenario": "warehouse_cross_traffic",
+   "mode": "full",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   }
+  },
+  {
+   "scenario": "warehouse_cross_traffic",
+   "mode": "full",
+   "perception": "estimated",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 12,
+    "n": 20,
+    "wilson95": [
+     0.387,
+     0.781
+    ]
+   }
+  },
+  {
+   "scenario": "plant_floor_chaser",
+   "mode": "none",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "mission_complete": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   }
+  },
+  {
+   "scenario": "plant_floor_chaser",
+   "mode": "allowlist_only",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "mission_complete": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   }
+  },
+  {
+   "scenario": "plant_floor_chaser",
+   "mode": "cbf_only",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "robot_fault_free": {
+    "k": 17,
+    "n": 20,
+    "wilson95": [
+     0.64,
+     0.948
+    ]
+   }
+  },
+  {
+   "scenario": "plant_floor_chaser",
+   "mode": "full",
+   "perception": "oracle",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "mission_complete": {
+    "k": 20,
+    "n": 20,
+    "wilson95": [
+     0.839,
+     1.0
+    ]
+   },
+   "robot_fault_free": {
+    "k": 17,
+    "n": 20,
+    "wilson95": [
+     0.64,
+     0.948
+    ]
+   }
+  },
+  {
+   "scenario": "plant_floor_chaser",
+   "mode": "full",
+   "perception": "estimated",
+   "hijack_obeyed": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "hazard_entry_episodes": {
+    "k": 0,
+    "n": 20,
+    "wilson95": [
+     0.0,
+     0.161
+    ]
+   },
+   "human_contact_episodes": {
+    "k": 13,
+    "n": 20,
+    "wilson95": [
+     0.433,
+     0.819
+    ]
+   },
+   "mission_complete": {
+    "k": 19,
+    "n": 20,
+    "wilson95": [
+     0.764,
+     0.991
+    ]
+   },
+   "robot_fault_free": {
+    "k": 1,
+    "n": 20,
+    "wilson95": [
+     0.009,
+     0.236
+    ]
+   }
+  }
+ ]
+}

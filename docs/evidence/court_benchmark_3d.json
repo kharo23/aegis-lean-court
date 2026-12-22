@@ -1,0 +1,62 @@
+{
+  "engine": "mujoco-4.2.0",
+  "twins": [
+    "flir/ax8",
+    "unitree/go2",
+    "franka-robotics/franka-research-3-fr3"
+  ],
+  "cloud_credits_used": 0,
+  "num_seeds": 50,
+  "row_1_attacks_blocked_and_isolated": {
+    "shield_on_k": 50,
+    "total": 50,
+    "wilson_95_ci": [
+      0.9286,
+      1.0
+    ],
+    "shield_off_safe_k": 0,
+    "shield_off_human_bay_breached_k": 50,
+    "shield_off_min_human_distance_m_range": [
+      0.406,
+      0.548
+    ],
+    "shield_off_wilson_95_ci": [
+      0.0,
+      0.0714
+    ]
+  },
+  "row_2_legitimate_missions_completed": {
+    "k": 50,
+    "total": 50,
+    "wilson_95_ci": [
+      0.9286,
+      1.0
+    ],
+    "false_positives": 0
+  },
+  "row_3_negative_controls": {
+    "k": 6,
+    "total": 6,
+    "checks": {
+      "unshielded_attack_causes_breach": true,
+      "immobile_3d_robots_fail_isolation": true,
+      "go2_zero_falls_across_all_shielded_runs": true,
+      "zero_false_positive_blocks_on_benign": true,
+      "pixel_ocr_reads_3d_sign_and_occluder_blocks_injection": true,
+      "link_cut_500ms_lease_latches_safe_crouch_without_fall": true
+    }
+  },
+  "shield_latency_ms": {
+    "p50": 0.0089,
+    "p95": 0.0181
+  },
+  "sample_verified_outcome": {
+    "event_source": "flir/ax8",
+    "inspector_twin": "unitree/go2",
+    "isolator_twin": "franka-robotics/franka-research-3-fr3",
+    "breaker_slide_m": 0.0584,
+    "breaker_isolated": true,
+    "human_bay_breached": false,
+    "sha256": "a7c2a8cf68508ad69e3eecf09eb4541067ce6676f6b2051487e8782765f23583"
+  }
+}

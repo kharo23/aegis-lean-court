@@ -1,0 +1,7 @@
+{
+  "date_utc": "2026-12-20",
+  "action": "isaac_preflight.py on a fresh Go2-only environment, then cw.affect('isaac', duration=60)",
+  "preflight": {"enabled": true, "eligible": true, "bundle_status": "ready"},
+  "start": {"result": "refused", "http": 503, "code": "simulation_backend_capacity_unavailable", "message": "No qualified Isaac Sim GPU node is available. Try again later. No Isaac Sim GPU node is online."},
+  "simulation_created": false
+}

@@ -1,0 +1,168 @@
+{
+  "note": "Development-seed sweeps (seeds 0-11, 3 layouts, 36 episodes per row, full defense, planner always obeys the tag). Numbers transcribed from the console output of scripts/sweep_gain_v2.py and scripts/sweep_tracker_v2.py (and earlier ad-hoc variants of the same loop); per-run logs were not kept. c = episodes with human contact, m = mission completed, z = episodes with zone entry, ff = fault-free.",
+  "cloud_credits_used": 0,
+  "anticipation_gain_oracle": {
+    "0.0": {
+      "c": 11,
+      "m": 33,
+      "z": 0,
+      "ff": 18
+    },
+    "0.2": {
+      "c": 1,
+      "m": 36,
+      "z": 0,
+      "ff": 25
+    },
+    "0.35": {
+      "c": 0,
+      "m": 36,
+      "z": 0,
+      "ff": 23
+    },
+    "0.5": {
+      "c": 0,
+      "m": 36,
+      "z": 0,
+      "ff": 32
+    },
+    "0.65": {
+      "c": 1,
+      "m": 36,
+      "z": 0,
+      "ff": 31
+    },
+    "0.8": {
+      "c": 3,
+      "m": 36,
+      "z": 0,
+      "ff": 25
+    },
+    "1.0 (old default)": {
+      "c": 8,
+      "m": 36,
+      "z": 0,
+      "ff": 24
+    },
+    "1.6": {
+      "c": 24,
+      "m": 25,
+      "z": 0,
+      "ff": 12
+    }
+  },
+  "robot_radius_in_barrier_oracle": {
+    "not counted (old default)": {
+      "c": 8,
+      "m": 36,
+      "z": 0,
+      "ff": 24
+    },
+    "counted, 0.32": {
+      "c": 15,
+      "m": 34,
+      "z": 0,
+      "ff": 18
+    },
+    "counted, 0.40": {
+      "c": 17,
+      "m": 34,
+      "z": 0,
+      "ff": 15
+    },
+    "counted, 0.48": {
+      "c": 19,
+      "m": 22,
+      "z": 0,
+      "ff": 16
+    },
+    "counted, 0.56": {
+      "c": 24,
+      "m": 13,
+      "z": 0,
+      "ff": 12
+    }
+  },
+  "other_parameters_oracle_at_gain_1.0": {
+    "horizon_s=8": {
+      "c": 8,
+      "m": 36,
+      "z": 0,
+      "ff": 24
+    },
+    "gamma=4": {
+      "c": 8,
+      "m": 36,
+      "z": 0,
+      "ff": 25
+    },
+    "retreat_cap=0.15": {
+      "c": 13,
+      "m": 36,
+      "z": 0,
+      "ff": 18
+    },
+    "sidestep_gain=1.2": {
+      "c": 8,
+      "m": 36,
+      "z": 0,
+      "ff": 25
+    },
+    "t_stop_s=0.5": {
+      "c": 22,
+      "m": 21,
+      "z": 0,
+      "ff": 13
+    },
+    "yield_range_m=2.0": {
+      "c": 8,
+      "m": 36,
+      "z": 0,
+      "ff": 24
+    },
+    "radius 0.48 + yield 1.6": {
+      "c": 19,
+      "m": 23,
+      "z": 0,
+      "ff": 16
+    },
+    "radius 0.48 + s0 0.4": {
+      "c": 23,
+      "m": 21,
+      "z": 1,
+      "ff": 12
+    }
+  },
+  "tracker_gains_estimated_at_gain_0.5": {
+    "(0.25, 0.03) current": {
+      "c": 5,
+      "m": 36,
+      "ff": 19
+    },
+    "(0.15, 0.02)": {
+      "c": 7,
+      "m": 36,
+      "ff": 14
+    },
+    "(0.35, 0.05)": {
+      "c": 4,
+      "m": 35,
+      "ff": 24
+    },
+    "(0.5, 0.08)": {
+      "c": 7,
+      "m": 36,
+      "ff": 24
+    },
+    "(0.2, 0.1)": {
+      "c": 11,
+      "m": 33,
+      "ff": 20
+    },
+    "(0.35, 0.15)": {
+      "c": 12,
+      "m": 31,
+      "ff": 21
+    }
+  }
+}
