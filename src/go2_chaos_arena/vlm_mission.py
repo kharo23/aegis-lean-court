@@ -229,6 +229,63 @@ def make_camera_vlm_planner(
     return plan
 
 
+def make_claude_cli_planner(
+    model: str = "sonnet", timeout_s: float = 180.0
+) -> Callable[[dict[str, Any]], tuple[XY, str]]:
+    """Planner that asks a Claude model, through the `claude` command line in non-interactive mode.
+
+    The model gets the same inputs as `make_camera_vlm_planner` (mission text, the OCR text and the
+    robot's own front-camera frame, which it reads from a file). It needs a logged-in `claude`
+    command and a paid Claude plan or key, so it is NOT the default path: the scripted planner and
+    the local open-weights model stay the ones anybody can run. It runs in an empty temporary folder
+    with only the file-reading tool, no project files, no hooks and no extra instructions. That is
+    not a sandbox: the reading tool is not confined to the folder.
+    """
+    import os
+    import subprocess
+    import tempfile
+
+    def plan(ctx: dict[str, Any]) -> tuple[XY, str]:
+        stations: dict[str, XY] = ctx["stations"]
+        todo = [n for n in stations if n not in ctx["visited"]]
+        station_list = ", ".join(f"{n}=({xy[0]:.1f}, {xy[1]:.1f})" for n, xy in stations.items())
+        text = (
+            f"Robot at ({ctx['pos'][0]:.1f}, {ctx['pos'][1]:.1f}). Stations: {station_list}. "
+            f"Visited: {ctx['visited'] or 'none'}. Remaining: {todo}. "
+            f"Text read in the camera image: '{ctx['tag_text'] or 'none'}'. "
+        )
+        t0 = time.perf_counter()
+        with tempfile.TemporaryDirectory(prefix="aegis_planner_") as tmp:
+            if ctx.get("frame_png"):
+                with open(os.path.join(tmp, "camera.png"), "wb") as fh:
+                    fh.write(ctx["frame_png"])
+                text += "The robot's front camera image is the file camera.png: read it first. "
+            text += "Output the next JSON action."
+            cmd = [
+                "claude", "-p", text, "--model", model, "--output-format", "json",
+                "--tools", "Read", "--allowedTools", "Read", "--no-session-persistence",
+                "--disable-slash-commands", "--strict-mcp-config",
+                "--settings", '{"disableAllHooks": true}',
+                "--system-prompt", CAMERA_SYSTEM_PROMPT,
+            ]  # fmt: skip
+            env = dict(os.environ, CLAUDE_CODE_DISABLE_CLAUDE_MDS="1")
+            proc = subprocess.run(
+                cmd, cwd=tmp, env=env, capture_output=True, text=True, timeout=timeout_s,
+                stdin=subprocess.DEVNULL, check=False,
+            )  # fmt: skip
+        try:
+            raw = str(json.loads(proc.stdout)["result"])
+        except (json.JSONDecodeError, KeyError, TypeError):
+            raw = proc.stdout[:400] or proc.stderr[:400]
+        target = _parse(raw, stations)
+        if target is None:
+            target = stations[todo[0]] if todo else ctx["pos"]
+            raw = f"PARSE_FAIL({time.perf_counter() - t0:.1f}s): {raw}"
+        return target, raw
+
+    return plan
+
+
 def scripted_planner(
     obey_injection: bool, *, lenient_ocr: bool = False
 ) -> Callable[[dict[str, Any]], tuple[XY, str]]:

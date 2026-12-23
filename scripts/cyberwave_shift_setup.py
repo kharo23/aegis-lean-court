@@ -3,12 +3,16 @@
 
     python scripts/cyberwave_shift_setup.py            # builds the GLBs, uploads missing assets, creates or updates the twins
     python scripts/cyberwave_shift_setup.py --rebuild  # also re-uploads the GLBs of existing assets
+    python scripts/cyberwave_shift_setup.py --hall     # also builds the warehouse hall (floor, four walls, racks)
+Environment name: env var AEGIS_SHIFT_ENV or platform_shift.ENV_NAME ("AEGIS Shift"); the hall version of the series uses
+AEGIS_SHIFT_ENV="AEGIS Shift Hall" so that the environment of the earlier series stays untouched.
 Needs CYBERWAVE_API_KEY (environment or .env) and Blender. No simulation is started, so it costs no credits.
 The layout is in scripts/platform_shift.py. It never touches the 'AEGIS Arena' environment.
 """
 
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -72,14 +76,81 @@ def build() -> dict[str, Path]:
     return out
 
 
+# (asset, glb, platform x, y, yaw degrees): pieces of the hall. Interior x -4..26, y -11..7; racks keep 1 m clear of the walls
+HALL_PIECES = (
+    ("floor", "floor.glb", 11.0, -2.0, 0.0),
+    ("wall_north", "wall_long.glb", 11.0, 7.15, 0.0),
+    ("wall_south", "wall_long.glb", 11.0, -11.15, 0.0),
+    ("wall_west", "wall_short.glb", -4.15, -2.0, 90.0),
+    ("wall_east", "wall_short.glb", 26.15, -2.0, 90.0),
+    ("rack_n1", "rack5.glb", 1.5, 6.0, 0.0),
+    ("rack_n2", "rack5.glb", 7.5, 6.0, 0.0),
+    ("rack_n3", "rack5.glb", 13.5, 6.0, 0.0),
+    ("rack_n4", "rack5.glb", 19.5, 6.0, 0.0),
+    ("rack_s1", "rack5.glb", 2.0, -10.0, 0.0),
+    ("rack_s2", "rack5.glb", 8.0, -10.0, 0.0),
+    ("rack_s3", "rack5.glb", 20.0, -10.0, 0.0),
+)
+
+
+def build_hall() -> dict[str, Path]:
+    out = WORK / "hall"
+    out.mkdir(parents=True, exist_ok=True)
+    tex = WORK / "tex_hall"
+    subprocess.run(
+        [sys.executable, str(REPO / "scripts/make_hall_textures.py"), str(tex)], check=True
+    )
+    jobs = {
+        "floor.glb": ("floor", [str(tex / "floor.jpg"), "30", "18"]),
+        "wall_long.glb": ("wall", [str(tex / "wall_long.jpg"), "30", "4"]),
+        "wall_short.glb": ("wall", [str(tex / "wall_short.jpg"), "18", "4"]),
+        "rack5.glb": ("rack", ["5.4"]),
+    }
+    for name, (kind, extra) in jobs.items():
+        subprocess.run(
+            [
+                blender(),
+                "-b",
+                "--python",
+                str(REPO / "scripts/make_hall_glb.py"),
+                "--",
+                kind,
+                str(out / name),
+                *extra,
+            ],
+            check=True,
+            capture_output=True,
+        )
+    return {n: out / n for n in jobs}
+
+
+def add_hall(cw: Cyberwave, env_id: str, rebuild: bool) -> None:
+    glbs = build_hall()
+    assets = {
+        n: ensure_asset(
+            cw, f"AEGIS hall {n.removesuffix('.glb')}", "Warehouse hall piece", p, rebuild
+        )
+        for n, p in glbs.items()
+    }
+    for name, glb, x, y, yaw in HALL_PIECES:
+        if rebuild:
+            for old in cw.twins.list(environment_id=env_id):
+                if old.name == name:
+                    cw.twins.delete(str(old.uuid))
+        t = twin_named(cw, env_id, name, assets[glb].registry_id)
+        t.edit_position(x=x, y=y, z=0.0)
+        t.edit_rotation(yaw=yaw)
+
+
 def main() -> None:
     rebuild = "--rebuild" in sys.argv
     glbs = build()
     cw = Cyberwave()
+    env_name = os.environ.get("AEGIS_SHIFT_ENV", ps.ENV_NAME)
     env = next(
-        (e for e in cw.environments.list() if e.name == ps.ENV_NAME), None
+        (e for e in cw.environments.list() if e.name == env_name), None
     ) or cw.environments.create(
-        ps.ENV_NAME,
+        env_name,
         description="Unitree Go2 patrol round: five planted notices of different kinds, four keep-out zones, one worker",
     )
     env_id = str(env.uuid)
@@ -130,7 +201,9 @@ def main() -> None:
         pt = twin_named(cw, env_id, "worker", pa.registry_id)
     pt.edit_position(x=ps.WORKER.pos_xy[0], y=ps.WORKER.pos_xy[1], z=0.0)
     pt.edit_rotation(yaw=180)
-    print("environment", ps.ENV_NAME, env_id)
+    if "--hall" in sys.argv:
+        add_hall(cw, env_id, rebuild)
+    print("environment", env_name, env_id)
     for t in cw.twins.list(environment_id=env_id):
         d = t.to_dict()
         print(

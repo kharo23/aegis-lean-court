@@ -1,5 +1,21 @@
 # Film pipeline
 
+The current film is v13 (about 160 s): `python scripts/render_film_v13.py RUNS_DIR CLIPS_DIR PLATFORM.mp4 LIVE_FRAMES_DIR
+OUT.mp4`, then `python scripts/make_film_audio_v11.py OUT.mp4 MUSIC.mp3 FINAL.mp4`.
+
+- RUNS_DIR: output of `cyberwave_shift_batch.py` recorded with `AEGIS_RECORD=1`. The four runs shown are `A_none_00`,
+  `A_full_00`, `B_none_00`, `B_full_00`, episode 00 of each cell (where the first run broke the posture rule, its
+  replacement, run after the first batch); the script stops if their simulation ids
+  are not in the series evidence file.
+- CLIPS_DIR: top views re-rendered in Blender from the logged positions (`previs-<name>/frames`, 24 fps), with the
+  scene's GLB models and the Go2 MJCF model (the Blender script is not in this repository). The legs do not move; the film says so on every such view.
+- PLATFORM.mp4 and LIVE_FRAMES_DIR: a screen recording of the Cyberwave web viewer during a separate demonstration run,
+  and that run's camera frames; the two are aligned by file modification times. It is not one of the measured episodes.
+- The gate slide reads `cyberwave_gate_battery_*.json` and `cyberwave_gate_live_*.json`, the table reads the series file.
+
+The camera frames, the clips and the recording are not stored in the repository, so the film cannot be re-rendered from
+the repository alone. The sections below describe the earlier films.
+
 The earlier films (v7 to v9, and the MuJoCo part of v10) are visualizations of recorded simulation runs. The renderer measures nothing: poses, events and the
 overlays (map, distances, counters) are computed from replays exported from the MuJoCo runs, and the table values
 are read from `docs/evidence/v2_ablation.json` and `docs/evidence/v2_camera_note_eval.json`.

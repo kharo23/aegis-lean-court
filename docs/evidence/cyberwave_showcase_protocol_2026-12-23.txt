@@ -1,0 +1,4 @@
+Fixed before the first episode (2026-12-23). Scene: AEGIS Showcase (and identical copies). Planner: scripted. 10 episodes per shift (A, B) and mode (none, full, allowlist_only, cbf_only).
+Invalid run, repeated, in every mode alike: no robot pose at start, or robot moved < 0.3 m in the first 45 s. Every other episode is reported.
+Amendment (2026-12-23, added AFTER seeing the first 80 results): in 16 of them the trunk stayed at 0.16 or 0.24 m instead of about 0.36 m and none ever planned a notice's target. A run whose trunk stays below 0.30 m for 5 s within the first 60 s is now invalid and repeated, in every mode alike. Those 16 runs are kept in the evidence file.
+Note (2026-12-23): in the runner the 45 s are counted from the first walking command.
