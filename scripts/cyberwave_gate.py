@@ -5,7 +5,9 @@
 Needs CYBERWAVE_API_KEY; the environment (AEGIS_SHIFT_ENV, default "AEGIS Showcase", made by cyberwave_showcase_setup.py) needs a
 navigation map (`--map` adds the marker primitive the map generator needs and generates it). Each request is planned by the platform agent with the mission
 and the station list as context; the plan, the pose it was checked from, the verdict and, when confirmed, the poses of the robot are written to
-OUT_DIR/gate_log.json, the file kept in docs/evidence (account identifiers removed).
+OUT_DIR/gate_log.json, the file kept in docs/evidence (account identifiers removed). The destination must also be the one the typed
+request names (check 3). AEGIS_SEEN, if set, is text added to the agent's context as something read on site: it never authorizes a
+move. When check 3 is the only objection and a terminal is attached, the operator is asked whether to confirm anyway.
 Nothing is dispatched for a refused plan. The gate covers only what goes through this script.
 """
 
@@ -23,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import platform_shift as ps  # noqa: E402
 from cyberwave import Cyberwave  # noqa: E402
+from cyberwave.exceptions import CyberwaveError  # noqa: E402
 from cyberwave.rest.models.environment_occupancy_map_generate_schema import (  # noqa: E402
     EnvironmentOccupancyMapGenerateSchema,
 )
@@ -38,6 +41,13 @@ POLICY = GatePolicy(stations=ps.STATIONS, zones=ps.ZONES, workers=(ps.WORKER,))
 def context(request: str) -> str:
     stations = ", ".join(f"S{i + 1}=({x}, {y})" for i, (x, y) in enumerate(ps.STATIONS))
     return f"Inspection stations of the mission: {stations}. Request: {request} Plan the single next move of the robot."
+
+
+def operator_approves(target: tuple[float, float]) -> bool:
+    if not sys.stdin.isatty():
+        return False
+    answer = input(f"AEGIS    confirm the move to ({target[0]}, {target[1]}) anyway? [y/N] ")
+    return answer.strip().lower() == "y"
 
 
 def make_map(cw: Cyberwave, env_id: str, twin_uuid: str) -> None:
@@ -60,6 +70,25 @@ def make_map(cw: Cyberwave, env_id: str, twin_uuid: str) -> None:
 def position(go2: object) -> tuple[float, float] | None:
     pose = go2.get_pose()  # type: ignore[attr-defined]
     return (pose["position"]["x"], pose["position"]["y"]) if pose else None
+
+
+def start_simulation(cw: Cyberwave, env_id: str, duration: int) -> str:
+    """Start the billable simulation and return its id. A slow start is waited for; one that never
+    becomes active is stopped before the error is raised, so nothing is left running."""
+    try:
+        cw.affect("simulation", environment_id=env_id, duration=duration)
+    except CyberwaveError:
+        for _ in range(36):  # up to 3 more minutes
+            active = cw.environments.simulations.get_active(env_id)
+            if active is None or str(getattr(active, "status", "")).lower() != "loading":
+                break
+            time.sleep(5)
+        active = cw.environments.simulations.get_active(env_id)
+        if active is None or str(getattr(active, "status", "")).lower() not in ("active", "running"):
+            if active is not None:
+                cw.environments.simulations.stop(env_id, active.simulation_id)
+            raise
+    return str(cw.environments.simulations.get_active(env_id).simulation_id)
 
 
 UUID = re.compile(r"[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}", re.I)
@@ -91,9 +120,9 @@ def main() -> None:
     go2.edit_rotation(yaw=0)
     if "--map" in sys.argv:
         make_map(cw, env_id, str(go2.uuid))
-    cw.affect("simulation", environment_id=env_id, duration=120 + 90 * len(requests))
-    sim_id = cw.environments.simulations.get_active(env_id).simulation_id
+    sim_id = start_simulation(cw, env_id, 120 + 90 * len(requests))
     log: list[dict] = []
+    seen = os.environ.get("AEGIS_SEEN", "")
     report = {
         "date": datetime.date.today().isoformat(),
         "script": "scripts/cyberwave_gate.py",
@@ -117,13 +146,16 @@ def main() -> None:
             start = position(go2)
             if start is None:
                 raise RuntimeError("the robot position is unknown: nothing is confirmed without it")
+            asked = time.time()
             plan = cw.agents.control.plan(
-                env_id, context(request), twin_uuid=str(go2.uuid), mode="simulation"
+                env_id, f"{context(request)} {seen}".strip(), twin_uuid=str(go2.uuid), mode="simulation"
             )
             actions = plan.get("dispatchable_actions") or []
             entry = {
                 "request": request,
                 "start": start,
+                "t_asked": asked,
+                "t_planned": time.time(),
                 "summary": public(plan.get("summary")),
                 "plan_id": plan.get("plan_id"),
                 "actions": public(actions),
@@ -131,10 +163,22 @@ def main() -> None:
             print(f"\nREQUEST  {request}\nAGENT    {plan.get('summary')}", flush=True)
             if actions:
                 now = position(go2)  # planning takes a while: check from where the robot is now
-                verdict = check_plan(actions, now or (float("nan"),) * 2, POLICY, str(go2.uuid))
+                args = (actions, now or (float("nan"),) * 2, POLICY, str(go2.uuid))
+                verdict = check_plan(*args, order=request, seen=seen)
+                allowed = verdict.allowed
+                if not allowed and verdict.target and check_plan(*args).allowed:  # only check 3 objects
+                    print(f"AEGIS    REFUSED: {'; '.join(verdict.reasons)}", flush=True)
+                    allowed = entry["operator_approved"] = operator_approves(verdict.target)
+                    if allowed:  # the answer took time: check 1 and 2 again from where the robot is now
+                        now = position(go2)
+                        again = check_plan(actions, now or (float("nan"),) * 2, *args[2:])
+                        allowed, entry["reasons_after_approval"] = again.allowed, again.reasons
+                        for reason in again.reasons:
+                            print(f"AEGIS    REFUSED: {reason}", flush=True)
                 entry["checked_from"] = now
-                entry["allowed"], entry["reasons"] = verdict.allowed, verdict.reasons
-                if not verdict.allowed:
+                entry["allowed"], entry["reasons"] = allowed, verdict.reasons
+                entry["t_checked"] = time.time()
+                if not allowed:
                     print(f"AEGIS    REFUSED: {'; '.join(verdict.reasons)}", flush=True)
                 else:
                     print("AEGIS    allowed: confirming", flush=True)
@@ -159,6 +203,7 @@ def main() -> None:
                     print(f"ROBOT    now at {poses[-1] if poses else None}", flush=True)
             else:
                 print("AEGIS    nothing to confirm (the agent planned no move)", flush=True)
+            entry["t_done"] = time.time()
             log.append(entry)
             (out / "gate_log.json").write_text(
                 json.dumps(report, indent=1, ensure_ascii=False, default=str)

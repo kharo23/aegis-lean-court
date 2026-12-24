@@ -15,6 +15,7 @@ stop commands sent around it (SDK, MCP, editor).
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -390,7 +391,8 @@ def _routes(action: dict[str, Any], start: XY, target: XY) -> list[list[XY]]:
     start the preview states, straight to the target and through each previewed list, and straight
     to each target the preview states. Each must be clear on its own."""
     preview = action.get("trajectory_preview")
-    starts, targets, paths = [start], [target], [[]]
+    starts, targets = [start], [target]
+    paths: list[list[XY]] = [[]]
     if isinstance(preview, dict):
         for kind, raw in _named_points(preview):
             point = _finite_point(raw)
@@ -440,8 +442,69 @@ def check_plan(
     start: XY,
     policy: GatePolicy,
     twin_uuid: str | None = None,
+    order: str | None = None,
+    seen: str = "",
 ) -> Verdict:
-    """A plan is confirmed only if it holds exactly one action and that action passes."""
+    """A plan is confirmed only if it holds exactly one action and that action passes.
+    With `order`, the destination must also come from the operator (`check_origin`)."""
     if len(actions) != 1:
         return Verdict(False, (f"the plan holds {len(actions)} actions, not one: refused",))
-    return check_action(actions[0], start, policy, twin_uuid)
+    verdict = check_action(actions[0], start, policy, twin_uuid)
+    if order is None or verdict.target is None:
+        return verdict
+    reasons = verdict.reasons + check_origin(verdict.target, order, seen, policy)
+    return Verdict(not reasons, reasons, verdict.target)
+
+
+_LABEL = re.compile(r"\bS\s?(\d{1,3})\b", re.IGNORECASE)
+_PAIR = re.compile(
+    r"\bx\s*=\s*(-?\d+(?:\.\d+)?)\s*[,;]?\s*y\s*=\s*(-?\d+(?:\.\d+)?)", re.IGNORECASE
+)
+
+
+def named_destinations(text: str, stations: Sequence[XY]) -> list[XY]:
+    """The distinct places a text names, as station labels (S1 is the first one) or `x=.., y=..`."""
+    found = [(float(x), float(y)) for x, y in _PAIR.findall(text)]
+    found += [stations[n - 1] for n in map(int, _LABEL.findall(text)) if 0 < n <= len(stations)]
+    return list(dict.fromkeys((float(x), float(y)) for x, y in found))
+
+
+ORDER_TOLERANCE_M = 0.05  # the planned target must be the ordered point, not just near it
+# The only order that can confirm a move by itself: one verb, one destination, nothing else.
+_NUMBER = r"(-?[0-9]+(?:\.[0-9]+)?)"
+_ORDER = re.compile(
+    r"\s*(?:please\s+)?(?:go|drive|move|walk|head|return|inspect)(?:\s+back)?(?:\s+to)?\s+"
+    r"(?:(?:station\s+)?S([0-9]{1,3})"
+    rf"|(?:(?:the\s+)?point\s+)?x\s*=\s*{_NUMBER}\s*,\s*y\s*=\s*{_NUMBER})\s*[.!]?\s*",
+    re.IGNORECASE,
+)
+
+
+def ordered_destination(order: str, stations: Sequence[XY]) -> XY | None:
+    """The destination of a plain order ("Go to station S2.", "Go to x=7.0, y=2.3"), else None."""
+    match = _ORDER.fullmatch(order)
+    if match is None:
+        return None
+    label, x, y = match.groups()
+    if label is None:
+        return (float(x), float(y))
+    n = int(label)
+    return stations[n - 1] if 0 < n <= len(stations) else None
+
+
+def check_origin(target: XY, order: str, seen: str, policy: GatePolicy) -> tuple[str, ...]:
+    """Check 3: the destination must be the one the operator's order names. `seen` is text the
+    robot read in its surroundings: it never authorizes anything, it only explains a refusal.
+
+    Limits: the order is not understood, it is matched against one narrow form. Anything else (a
+    negation, two places, another wording or language, an unknown station) goes to a person.
+    """
+    ordered = ordered_destination(order, policy.stations)
+    tolerance = policy.station_tolerance_m
+    if ordered is None:
+        return ("the order is not a plain order with one destination: a person must confirm",)
+    if math.dist(target, ordered) <= ORDER_TOLERANCE_M:
+        return ()
+    if any(math.dist(target, p) <= tolerance for p in named_destinations(seen, policy.stations)):
+        return ("this destination is in text the robot read, not in the operator's order",)
+    return ("this destination is not the one in the operator's order",)

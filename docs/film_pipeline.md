@@ -1,6 +1,17 @@
 # Film pipeline
 
-The current film is v13 (about 160 s): `python scripts/render_film_v13.py RUNS_DIR CLIPS_DIR PLATFORM.mp4 LIVE_FRAMES_DIR
+The current film is v17 (about 101 s), drawn as a case file (paper, taped prints, pencil marks, stamps; full-screen footage
+for the hall and the gate run): `python scripts/render_film_v17.py RUNS_DIR CLIPS_DIR PLATFORM.mp4
+LIVE_FRAMES_DIR GATE_FRAMES_DIR OUT.mp4`, then `python scripts/make_film_audio_v17.py OUT.mp4 NARRATION.wav MUSIC.mp3 CHECK3.wav
+FINAL.mp4`. The first four inputs are those of v13, described below. GATE_FRAMES_DIR holds viewer frames named by epoch
+milliseconds, taken while `scripts/cyberwave_gate.py` ran; the script stops if they do not cover the orders of
+`docs/evidence/cyberwave_gate_film_2026-12-23.json`. NARRATION.wav is one take of Gemini TTS; the cut points in the audio
+script belong to that take, and two places of it are re-cut (the number of unchecked runs, and "the sign's order",
+since the order shown was typed); the stamp sounds are synthesized. The fonts are macOS system fonts. Frames, recording, clips and narration are not in the repository.
+
+v16 (about 92 s, `render_film_v16.py`) used the same footage in a dark layout; v17 reads its frame reader and crop.
+
+The previous film was v13 (about 160 s): `python scripts/render_film_v13.py RUNS_DIR CLIPS_DIR PLATFORM.mp4 LIVE_FRAMES_DIR
 OUT.mp4`, then `python scripts/make_film_audio_v11.py OUT.mp4 MUSIC.mp3 FINAL.mp4`.
 
 - RUNS_DIR: output of `cyberwave_shift_batch.py` recorded with `AEGIS_RECORD=1`. The four runs shown are `A_none_00`,

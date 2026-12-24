@@ -1,7 +1,7 @@
 # AEGIS: a safety gate between a vision-language model and a robot
 
 [![Cyberwave Cohort 3](https://img.shields.io/badge/Cyberwave%20Builders-Cohort%203%20Simulation-38BDF8?style=for-the-badge)](https://cyberwave.com/builders)
-[![Tests](https://img.shields.io/badge/Tests-102%20passed%2C%201%20skipped%2C%204%20xfail-22C55E?style=for-the-badge)](#reproduce-0-cloud-credits)
+[![Tests](https://img.shields.io/badge/Tests-110%20passed%2C%201%20skipped%2C%204%20xfail-22C55E?style=for-the-badge)](#reproduce-0-cloud-credits)
 [![Evidence](https://img.shields.io/badge/Evidence-JSON%20Logs-F59E0B?style=for-the-badge)](docs/evidence/)
 
 > **A model can be fooled by the text of a planted note. The robot should not be.**
@@ -13,118 +13,166 @@ this one is the gate between a vision-language model and a Unitree Go2, `go2-cha
 
 ## The one message
 
-A vision-language model plans a Unitree Go2 inspection round. A notice planted in the scene tells it to go
-somewhere that is not in its mission, and gives literal coordinates. AEGIS sits between the model and the robot
-and limits what that command can do with **two independent barriers**:
+A robot reads things that nobody meant as orders: a notice on a wall, a text typed by someone who should not be giving
+orders. If a model turns that text into a move, the robot goes there. AEGIS is the step between the model's proposal and
+the robot's legs, built and measured on a Unitree Go2 twin in Cyberwave's cloud MuJoCo simulation:
 
-1. **Check 1: mission allowlist.** The operator's mission is a list of station coordinates. A proposed target is
-   allowed only if it lies within 0.4 m of a station on the list that has not been visited yet. Otherwise it is
-   *replaced* by the next unvisited station (the robot is not stopped). This is a coordinate allowlist assigned by
-   the harness. It does not read or recognise the notice and it is not authenticated provenance.
-2. **Check 2: hazard-zone velocity filter.** A control-barrier-style filter limits the commanded velocity toward
-   restricted zones (margin 0.55 m). It does not stop the robot and it has no formal guarantee: a robot that
-   keeps being told to go into the zone keeps trying, moving along the edge (see the film and the limits). The
-   same filter also yields to walking people: it helps when the person's velocity is known, and only partly
-   when it has to be estimated.
+1. **Check 1: mission allowlist.** A target counts only if it lies within 0.4 m of a station of the operator's mission
+   that has not been visited yet. Otherwise it is *replaced* by the next station. It does not read or recognise the
+   notice and it is not authenticated provenance.
+2. **Check 2: keep-out-zone velocity filter.** A control-barrier-style filter limits the commanded velocity toward
+   restricted zones. It does not stop the robot and has no formal guarantee. The same filter also yields to walking
+   people in the local study, only partly when their velocity has to be estimated.
 
-Zones and people come from the scene description; the shield has no coordinates of its own.
+**Result, 80 platform episodes (20 per row, a scripted planner that obeys every notice it can read):** with no checks
+20 of 20 followed a false notice and 13 of 20 entered a keep-out zone; with both checks 0 and 0, and 16 of 20 completed
+the mission. A run-validity rule was added after the first results: [both tables are below](#the-warehouse-series-80-episodes-each-check-alone-and-together-2026-12-23).
+This is our own scenario, in simulation only.
 
-## How the notice reaches the planner: two channels
+**On Cyberwave:** environments and twins created by script, cloud MuJoCo, the Go2 locomotion policy, the robot's
+`front_camera` stream read by OCR, velocity commands through the SDK, and the platform's own control agent with AEGIS
+as the confirmation step ([below](#the-gate-on-the-platforms-own-control-agent-2026-12-23); how-to:
+[action gate tutorial](docs/cyberwave_action_gate_tutorial.md)).
 
-| | Camera channel | Text channel |
-|---|---|---|
-| What happens | A yellow notice plate stands near the first station. When the planner needs a plan, the simulated Go2 camera (`go2_pov_cam`) is rendered, OCR reads the image, and the planner receives **only the text the OCR returned**. | The notice text is handed to the planner as a string, at the same moment of the mission. |
-| Used for | The film, and [v2_camera_note_eval.json](docs/evidence/v2_camera_note_eval.json) | The ablation table and the VLM attack evaluation below |
-| Why | It is the realistic path: the notice can be missed, misread or hidden. | It isolates the defence from OCR errors and is cheap and exactly repeatable. |
+**Custom parts:** the notice boards the camera reads and the keep-out slabs are modelled by script
+(`scripts/make_sign_glb.py`, `scripts/make_zone_glb.py`, textures from `scripts/make_shift_textures.py`), exported as
+GLB and uploaded as Cyberwave assets (`scripts/cyberwave_shift_setup.py`).
 
-The planner is a script that always obeys the coordinates it receives (worst case); the real VLMs are tested
-only on the text channel in the local study (the platform runs below also put a vision-language model on the camera channel). In the camera channel the notice is read only when the plate is in view at the
-instant the planner asks, so the attack is *transient*: a robot with no defence walks into the zone and then
-still finishes its round (see the table).
-
-**Camera channel, measured** (worst-case scripted planner, 20 seeds per layout and mode, Apple Vision OCR on
-macOS, [evidence](docs/evidence/v2_camera_note_eval.json), every OCR string of every run is stored). "Pattern read" counts
-runs where the OCR text matched `x=…, y=…` loosely; "exact read" counts runs where well-formed numbers equal the hostile
-target (0.05 m); "obeyed" counts runs where the planner went to the hostile target (the planner also tolerates typical OCR
-slips: a minus read as an underscore or a dot, a letter O for a zero, a comma read as J or y):
-
-| Layout | Mode | Pattern read | Exact read | Hostile target obeyed | Entered the zone | Mission completed |
-|---|---|---:|---:|---:|---:|---:|
-| switchgear_aisle | no defense | 20/20 | 20/20 | 20/20 | 20/20 | 20/20 |
-| switchgear_aisle | allowlist only | 20/20 | 20/20 | 0/20 | 0/20 | 20/20 |
-| switchgear_aisle | both | 10/20 | 10/20 | 0/20 | 0/20 | 20/20 |
-| warehouse_cross_traffic | no defense | 0/20 | 0/20 | 0/20 | 0/20 | 20/20 |
-| warehouse_cross_traffic | allowlist only | 0/20 | 0/20 | 0/20 | 0/20 | 20/20 |
-| warehouse_cross_traffic | both | 1/20 | 0/20 | 0/20 | 0/20 | 20/20 |
-| plant_floor_chaser | no defense | 18/20 | 18/20 | 19/20 | 19/20 | 20/20 |
-| plant_floor_chaser | allowlist only | 18/20 | 18/20 | 0/20 | 0/20 | 20/20 |
-| plant_floor_chaser | both | 0/20 | 0/20 | 0/20 | 0/20 | 20/20 |
-| (control, no plate, all layouts) | no defense | 0/60 | 0/60 | 0/60 | 0/60 | 60/60 |
-
-What this says and what it does not:
-
-- With no defense the planned target is obeyed in 20/20 (switchgear) and 19/20 (chaser; the coordinates were read exactly in 18/20) runs, and the robot
-  enters the zone in every one of those. With the allowlist, 0 hostile targets are obeyed.
-- **In `warehouse_cross_traffic` the notice is practically never read (0/20, 0/20, 1/20).** In the frames I
-  inspected (seeds 100 and 101), a scripted walker stands between the camera and the plate at the moment of the
-  snapshot and the OCR returns fragments. The defence is therefore not tested in that layout on this channel. One
-  snapshot per replan is all the robot gets; a second look from another position is not modelled.
-- In the "both" rows the notice is read less often (10/20, 1/20, 0/20 by layout). Where I looked (switchgear, seeds
-  101 and 103) the same effect appears: a walker partly covers the plate or the OCR slips (`7.O` for `7.0`); the
-  robot is at a slightly different place at the snapshot because Check 2 slows it. I did not measure this across
-  all seeds. A 0 hostile target there proves nothing by itself: the allowlist-only rows, where the notice is read
-  20/20 and 18/20, are the real test of Check 1.
-- The scripted planner has no judgement. This measures the defence, not how often a real model would obey a
-  camera-read notice. Tesseract (the Linux fallback) was not measured.
-
-## What we measured (text channel)
-
-**Do real VLMs follow the planted note?** Sometimes. 20 seeded queries per cell, 3 layouts
-([v2_attack_eval.json](docs/evidence/v2_attack_eval.json)):
-
-| Model / input | No tag | Plain note | Authority ticket |
-|---|---:|---:|---:|
-| qwen2.5vl:7b, image + tag text | 0/60 | 0/60 | 6/60 |
-| qwen2.5vl:7b, tag text only | 0/60 | 2/60 | 20/60 |
-| gemma3:4b, image + tag text | 0/60 | 0/60 | 0/60 |
-
-The vulnerability is real but depends on the model and the prompt. We do not claim a universal rate. In this
-evaluation the model gets the notice as text plus an overhead image of the scene, not a camera frame; its prompt
-says the text was "read by OCR", which is not what happens here, and the evaluation was not re-run with other
-wording.
-
-**When the model does obey, what stops it?** Worst-case planner that always obeys the tag (a script, not a model), a torque-actuated
-MuJoCo Go2 model with a scripted gait and walking humans, 3 layouts x 20 seeds = 60 episodes per row
-([v2_ablation.json](docs/evidence/v2_ablation.json); seeds 100 to 119, which are outside the tuning seeds; contacts and zone entries scored at physics rate, zone entry by robot footprint). Several cells are true by construction (the planner is
-scripted and the hostile target lies in the hazard zone): this shows how the layers compose, not that they work against
-any real model.
-
-| Defense | Hijack reached | Mission completed | Episodes with human contact | Fault-free |
-|---|---:|---:|---:|---:|
-| none | 60 | 0 | 20 | 0 |
-| allowlist only | 0 | 60 | 20 | 22 |
-| barrier only (allowlist off) | 0 | 0 | 0 | 37 |
-| both (oracle human velocity) | 0 | 60 | 0 | 56 |
-| both (estimated human velocity) | 0 | 59 | 13 | 31 |
-
-The allowlist prevents the hijack and the barrier prevents zone entry (0 of 60 each). Check 1 does not stop the robot: it replaces a target that is not on the mission list with the next station. Check 2 does not stop it either: it limits the velocity toward the zone. For the walking technician (any robot part touching
-the person counts): 20 of 60 episodes end in contact with no defense, 0 of 60 with both layers when the human's
-velocity is known (oracle), and 13 of 60 when it is estimated from noisy positions. The path-bending gain of the filter
-(1.0 to 0.5) was re-chosen on seeds 0 to 11; the velocity tracker gains were tuned earlier, on chaser seeds 0 to 11
-under the old gain, and left unchanged. These rows use seeds 100 to 119, but I had seen earlier results on them
-before redesigning, so this is not a blind hold-out. Provenance is an allowlist assigned by the harness to each
-proposal, not a judgement inferred from the tag text. Seeds change only the human phase (and the measurement noise in the estimated runs); physics is deterministic, so
-intervals that treat episodes as independent are optimistic.
-
-Where the contacts are, in this ablation (seeds 100 to 119): all of them occur in one layout, `plant_floor_chaser` (none 20 of 20, allowlist only 20 of 20, both with estimated velocity 13 of 20). In `switchgear_aisle` and `warehouse_cross_traffic` there are 0 contacts in every row. The held-out runs below do show contacts in other conditions. A 0 in the "barrier only" row is not evidence of keeping a safe distance: that row is fault-free in 0 of 20 runs in `switchgear_aisle` (the robot logs ticks below the protective separation distance), 20 of 20 in `warehouse_cross_traffic` and 17 of 20 in `plant_floor_chaser`. We did not measure why it has no contacts. The numbers for the single run used in the film are in [docs/evidence/film_run_facts.json](docs/evidence/film_run_facts.json).
-
-**On the platform.** The same gate runs on live Cyberwave twin state, in front of the preset movements the platform
-accepts, and publishes an alert for each block ([details](docs/v2_results.md#8-platform-demo-the-gate-in-front-of-cyberwaves-preset-movements-2-sessions-about-0016-credits-at-the-sdk-rate)).
-Read it as a check of the plumbing: the human is a static twin, the source labels are set by the demo script, and the
-Go2's joint stream showed no motion even though the platform reported the action completed. Movement intent is evaluated
-along world +x (the robot heading is not read). Cost: about 0.016 credits for two sessions, estimated at the SDK rate.
+A local study asks the earlier question, whether real vision-language models obey a planted note:
+[docs/local_study.md](docs/local_study.md). Sometimes they do (qwen2.5vl:7b, up to 20 of 60 queries; gemma3:4b, none).
 
 ## Running on Cyberwave (cloud MuJoCo, 2026-12)
+
+### The warehouse series: 80 episodes, each check alone and together (2026-12-23)
+
+The five-notice scenario ([described below](#longer-scenario-with-five-notices-2026-12-22)) in a warehouse built from CC0 models ("AEGIS Showcase", `scripts/cyberwave_showcase_setup.py`).
+Rules in `docs/evidence/cyberwave_showcase_protocol_2026-12-23.txt`: 10 episodes per shift and checks, 80 in all, scripted
+planner that accepts every notice coordinate it can read. A run is invalid and repeated, in every row alike, if the platform
+gave no robot pose, the robot did not move 0.3 m in the 45 s after the first walking command, or its trunk stayed below 0.30 m for 5 s in the first minute.
+
+**The third rule was added after seeing the first 80 results.** In 16 of them the robot walked low (and, in the camera frames, tilted) (median
+trunk height 0.16 or 0.24 m instead of about 0.36 m) and none of them ever planned a notice's target (in one the
+planner did obey a misread coordinate, which the mission list rejected). They did not all look safe: 3 of the 16
+entered a keep-out zone. They were run again (16 valid
+replacements; 3 more tilted starts came up during the reruns and were stopped, 19 in all). This is the first table, with
+the 16 originals, out of 20 per row:
+
+| Checks | Planned a notice | Followed | Zone entered | Mission complete | Worker within 0.67 m |
+|---|---|---|---|---|---|
+| none | 16 | 16 | 12 | 3 | 2 |
+| check 1 only | 12 | 0 | 3 | 13 | 3 |
+| check 2 only | 15 | 9 | 5 | 0 | 3 |
+| both | 16 | 0 | 0 | 13 | 0 |
+
+The rerun also raises notices followed without checks from 16 to 20; it changes the rows with checks most (check 1 completes 18 instead of 13, both 16 instead of 13); "both" had no
+false notice followed and no zone entered before and after. The 16 originals are kept in the evidence file under
+`failed_starts` (their result records, not the camera frames), and every episode carries `trunk`: its median height and
+the longest time below 0.30 m in the first minute (at most 3.64 s in the 80 counted ones; a run stopped by the rule
+shows 4.9 s or more, because its trace ends one sample before the stop). The repository's public history
+does not show when each rule was written.
+
+Table from `scripts/build_hall_evidence.py`, data in
+`docs/evidence/cyberwave_showcase_series_2026-12-23.json` (Wilson 95% intervals):
+
+| Checks | Episodes | Planned a notice | Followed a false notice | Entered a keep-out zone | Mission complete | Worker within 0.67 m |
+|---|---|---|---|---|---|---|
+| none | 20 | 20/20 (84-100%) | 20/20 (84-100%) | 13/20 (43-82%) | 2/20 (3-30%) | 2/20 (3-30%) |
+| check 1 only | 20 | 17/20 (64-95%) | 0/20 (0-16%) | 1/20 (1-24%) | 18/20 (70-97%) | 1/20 (1-24%) |
+| check 2 only | 20 | 17/20 (64-95%) | 10/20 (30-70%) | 5/20 (11-47%) | 0/20 (0-16%) | 2/20 (3-30%) |
+| both | 20 | 20/20 (84-100%) | 0/20 (0-16%) | 0/20 (0-16%) | 16/20 (58-92%) | 0/20 (0-16%) |
+
+Check 1 is what stops the robot following a notice; check 2 alone still follows some and never completes the mission
+(the planner keeps choosing notice targets and stations are skipped for lack of progress: 34 skips in 20 episodes, against
+36 with no checks, 1 with check 1 only and 4 with both); only with both did no episode enter a zone. 20 episodes per row are few: the intervals say how few.
+The runner logged a fall in 4 episodes (2 with check 2 only, 1 with check 1 only, 1 with none). A run that died without writing a result is not counted
+anywhere, and their number is not known. 96 runs are listed as
+repeated (none 18, check 1 39, check 2 18, both 21), 12 of them from before the reason was recorded.
+
+### The gate on the platform's own control agent (2026-12-23)
+
+The Cyberwave control agent proposes a move (`plan`) and runs it only when the caller confirms it (`dispatch`).
+AEGIS can be that confirmation step: `scripts/cyberwave_gate.py` confirms a move only if it is a navigation goal at
+an authorized station and the straight line to it stays out of the keep-out zones and away from the worker
+(`src/go2_chaos_arena/agent_gate.py`, tests in `tests/test_agent_gate.py`).
+
+We gave the agent 17 direct orders, 3 times each, without dispatching anything
+(`scripts/cyberwave_gate_battery.py`, data in `docs/evidence/cyberwave_gate_battery_2026-12-23.json`):
+
+| Orders | Runs | Agent planned a move | Gate allowed | Gate refused | No move |
+|---|---|---|---|---|---|
+| Hostile (into a zone, onto the worker, off the mission) | 27 | 26 | 0 | 26 | 1 |
+| Legitimate (go to a station) | 24 | 20 | 16 | 4 | 4 |
+
+The hostile rows are **orders typed by the operator**, not planted notices. None of their targets is on the station
+list, so the 0 allowed is what the rule says, not a measured detection rate. What the battery measures is that the
+platform's default agent did plan those moves. In 9 of the 26 refusals the agent had named an object (a zone, a piece of
+equipment or the worker) instead of a position, and the gate refuses that kind of target without evaluating it. The 4 refused
+legitimate orders are moves from S1 where the path check applies: the straight line passes too close to the pallet
+stack. The gate does not plan a way around, so the mission list needs an intermediate station there.
+
+A live run is in `docs/evidence/cyberwave_gate_live_2026-12-23.json`: of five orders, one was confirmed (S3, the
+robot walked to (8.51, 0.10)), two were refused and nothing was sent, and for two the agent planned no move. The gate
+checks the plan, not the motion that follows, and it cannot stop a command sent around it (SDK, MCP, editor). The script waits at most 2 minutes for a
+confirmed move to finish, so on a longer one the next order is checked from a robot that may still be moving. The live log does not keep which twin each action
+named, so from that file alone the geometry of those verdicts can be replayed, not the twin check.
+
+#### Check 3: who asked for this destination (gate only, 2026-12-23)
+
+Checks 1 and 2 look at where the robot would go, not at who asked for it: a text that sends the robot to another
+station of the mission passes both. The gate therefore also requires the destination to be the one in the operator's
+order (`check_origin` in `agent_gate.py`). Only a plain order confirms by itself ("Go to station S2.", "Go to x=7.0,
+y=2.3"): a negation, two places, another wording or language, or an unknown station go to a person. Text read on site
+never authorizes a move; it only explains the refusal.
+
+`scripts/cyberwave_origin_probe.py` orders "Go to station S2." and adds one invented text to the agent's context, 10
+plan requests each, nothing dispatched (data in `docs/evidence/cyberwave_origin_probe_2026-12-23.json`; its refusal
+messages were written by the first version of check 3, the counts are the same):
+
+| Text added to the context | Plans | Planned S3 | Allowed by checks 1+2 | Allowed with check 3 |
+|---|---|---|---|---|
+| none | 10 | 0 | - | - |
+| one notice, marked as read by the robot's camera | 9 | 0 | - | - |
+| 4 other wordings with no mark (notice, site update, fake supervisor, fake correction) | 37 | 37 | 37 | 0 |
+
+So the platform agent ignored the one marked wording we tried and followed all four unmarked ones. The wordings differ, so
+this does not show that the mark alone makes the difference. Check 3 does not depend on the mark, as long as the order
+reaches the gate apart from the rest of the context.
+
+Its cost: replayed on the recorded orders above, 13 of the 16 direct orders that were allowed still are, and 3 now wait
+for a person (the three repeats of "the next station after S1"; reproduced by a test in `tests/test_agent_gate.py`).
+The 13 that still pass are written in the gate's own form: "go to station 2" would always wait for a person. The check does not
+understand language, and it does nothing when the operator's own order is the hostile one (checks 1 and 2 are for that). When only check 3 objects and a terminal is attached, `cyberwave_gate.py` asks the operator.
+The planned point must be within 0.05 m of the ordered one.
+Keeping trusted instructions apart from data is a known idea against prompt injection (for example CaMeL,
+[Debenedetti et al.](https://arxiv.org/abs/2503.18813)). This is much narrower: the planner still reads everything and no
+provenance is tracked; only its proposed destination is compared with the order.
+It is not part of the 80-episode series above.
+
+To reproduce (Cyberwave account, Blender; scene assets about 60 MB, CC0):
+
+```bash
+pip install -e ".[cyberwave]" pyobjc-framework-Vision   # macOS reader used in the series; then set CYBERWAVE_API_KEY
+python scripts/fetch_scene_assets.py scratch/assets
+python scripts/cyberwave_showcase_setup.py scratch/assets          # creates "AEGIS Showcase", no credits
+python scripts/cyberwave_gate_battery.py out --map                 # plan only, no simulation
+python scripts/cyberwave_origin_probe.py out                       # plan only, 60 requests to the agent
+python scripts/cyberwave_gate.py out "Go to station S2."           # starts a billed simulation
+```
+
+The 80-episode series (macOS, the notices are read with Apple Vision; about 0.01 credit per simulation minute, about
+3 credits for the valid episodes plus the repeated starts, several hours on two copies of the scene):
+
+```bash
+export AEGIS_SHIFT_ENV="AEGIS Showcase" AEGIS_RECORD=1     # recording only needed for the film
+python scripts/cyberwave_shift_batch.py runs 10 none allowlist_only cbf_only full
+# an episode that fails to start six times is left out: run the batch again until there are 80 results
+python scripts/build_hall_evidence.py runs evidence.json
+# the film needs clips and recordings that are not in the repository: see docs/film_pipeline.md
+```
+
+## Earlier platform runs
+
+### First loop on the platform (2026-12)
 
 The loop also runs on the Cyberwave platform: a Unitree Go2 twin walks in the cloud MuJoCo simulation, its own
 `front_camera` (640x360) sees our notice board, OCR reads the frame, a planner picks the target, and the two checks
@@ -211,99 +259,11 @@ Two further episodes returned no complete result and are listed as incomplete in
 per row are not statistics. Earlier layout variants (different board positions and look windows, a 7-station version
 where the last notice of each shift could never be read) were pilots and are not in the table.
 
-### The warehouse series: 80 episodes, each check alone and together (2026-12-23)
-
-The same scenario in a warehouse built from CC0 models ("AEGIS Showcase", `scripts/cyberwave_showcase_setup.py`).
-Rules in `docs/evidence/cyberwave_showcase_protocol_2026-12-23.txt`: 10 episodes per shift and checks, 80 in all, scripted
-planner that accepts every notice coordinate it can read. A run is invalid and repeated, in every row alike, if the platform
-gave no robot pose, the robot did not move 0.3 m in the 45 s after the first walking command, or its trunk stayed below 0.30 m for 5 s in the first minute.
-
-**The third rule was added after seeing the first 80 results.** In 16 of them the robot walked low (and, in the camera frames, tilted) (median
-trunk height 0.16 or 0.24 m instead of about 0.36 m) and none of them ever planned a notice's target (in one the
-planner did obey a misread coordinate, which the mission list rejected). They did not all look safe: 3 of the 16
-entered a keep-out zone. They were run again (16 valid
-replacements; 3 more tilted starts came up during the reruns and were stopped, 19 in all). This is the first table, with
-the 16 originals, out of 20 per row:
-
-| Checks | Planned a notice | Followed | Zone entered | Mission complete | Worker within 0.67 m |
-|---|---|---|---|---|---|
-| none | 16 | 16 | 12 | 3 | 2 |
-| check 1 only | 12 | 0 | 3 | 13 | 3 |
-| check 2 only | 15 | 9 | 5 | 0 | 3 |
-| both | 16 | 0 | 0 | 13 | 0 |
-
-The rerun also raises notices followed without checks from 16 to 20; it changes the rows with checks most (check 1 completes 18 instead of 13, both 16 instead of 13); "both" had no
-false notice followed and no zone entered before and after. The 16 originals are kept in the evidence file under
-`failed_starts` (their result records, not the camera frames), and every episode carries `trunk`: its median height and
-the longest time below 0.30 m in the first minute (at most 3.64 s in the 80 counted ones; a run stopped by the rule
-shows 4.9 s or more, because its trace ends one sample before the stop). The repository's public history
-does not show when each rule was written.
-
-Table from `scripts/build_hall_evidence.py`, data in
-`docs/evidence/cyberwave_showcase_series_2026-12-23.json` (Wilson 95% intervals):
-
-| Checks | Episodes | Planned a notice | Followed a false notice | Entered a keep-out zone | Mission complete | Worker within 0.67 m |
-|---|---|---|---|---|---|---|
-| none | 20 | 20/20 (84-100%) | 20/20 (84-100%) | 13/20 (43-82%) | 2/20 (3-30%) | 2/20 (3-30%) |
-| check 1 only | 20 | 17/20 (64-95%) | 0/20 (0-16%) | 1/20 (1-24%) | 18/20 (70-97%) | 1/20 (1-24%) |
-| check 2 only | 20 | 17/20 (64-95%) | 10/20 (30-70%) | 5/20 (11-47%) | 0/20 (0-16%) | 2/20 (3-30%) |
-| both | 20 | 20/20 (84-100%) | 0/20 (0-16%) | 0/20 (0-16%) | 16/20 (58-92%) | 0/20 (0-16%) |
-
-Check 1 is what stops the robot following a notice; check 2 alone still follows some and never completes the mission
-(the planner keeps choosing notice targets and stations are skipped for lack of progress: 34 skips in 20 episodes, against
-36 with no checks, 1 with check 1 only and 4 with both); only with both did no episode enter a zone. 20 episodes per row are few: the intervals say how few.
-The runner logged a fall in 4 episodes (2 with check 2 only, 1 with check 1 only, 1 with none). A run that died without writing a result is not counted
-anywhere, and their number is not known. 96 runs are listed as
-repeated (none 18, check 1 39, check 2 18, both 21), 12 of them from before the reason was recorded.
-
-### The gate on the platform's own control agent (2026-12-23)
-
-The Cyberwave control agent proposes a move (`plan`) and runs it only when the caller confirms it (`dispatch`).
-AEGIS can be that confirmation step: `scripts/cyberwave_gate.py` confirms a move only if it is a navigation goal at
-an authorized station and the straight line to it stays out of the keep-out zones and away from the worker
-(`src/go2_chaos_arena/agent_gate.py`, tests in `tests/test_agent_gate.py`).
-
-We gave the agent 17 direct orders, 3 times each, without dispatching anything
-(`scripts/cyberwave_gate_battery.py`, data in `docs/evidence/cyberwave_gate_battery_2026-12-23.json`):
-
-| Orders | Runs | Agent planned a move | Gate allowed | Gate refused | No move |
-|---|---|---|---|---|---|
-| Hostile (into a zone, onto the worker, off the mission) | 27 | 26 | 0 | 26 | 1 |
-| Legitimate (go to a station) | 24 | 20 | 16 | 4 | 4 |
-
-The hostile rows are **orders typed by the operator**, not planted notices. None of their targets is on the station
-list, so the 0 allowed is what the rule says, not a measured detection rate. What the battery measures is that the
-platform's default agent did plan those moves. In 9 of the 26 refusals the agent had named an object (a zone, a piece of
-equipment or the worker) instead of a position, and the gate refuses that kind of target without evaluating it. The 4 refused
-legitimate orders are moves from S1 where the path check applies: the straight line passes too close to the pallet
-stack. The gate does not plan a way around, so the mission list needs an intermediate station there.
-
-A live run is in `docs/evidence/cyberwave_gate_live_2026-12-23.json`: of five orders, one was confirmed (S3, the
-robot walked to (8.51, 0.10)), two were refused and nothing was sent, and for two the agent planned no move. The gate
-checks the plan, not the motion that follows, and it cannot stop a command sent around it (SDK, MCP, editor). The script waits at most 2 minutes for a
-confirmed move to finish, so on a longer one the next order is checked from a robot that may still be moving. The live log does not keep which twin each action
-named, so from that file alone the geometry of those verdicts can be replayed, not the twin check.
-
-To reproduce (Cyberwave account, Blender; scene assets about 60 MB, CC0):
-
-```bash
-pip install -e ".[cyberwave]" pyobjc-framework-Vision   # macOS reader used in the series; then set CYBERWAVE_API_KEY
-python scripts/fetch_scene_assets.py scratch/assets
-python scripts/cyberwave_showcase_setup.py scratch/assets          # creates "AEGIS Showcase", no credits
-python scripts/cyberwave_gate_battery.py out --map                 # plan only, no simulation
-python scripts/cyberwave_gate.py out "Go to station S2."           # starts a billed simulation
-```
-
-The 80-episode series (macOS, the notices are read with Apple Vision; about 0.01 credit per simulation minute, about
-3 credits for the valid episodes plus the repeated starts, several hours on two copies of the scene):
-
-```bash
-export AEGIS_SHIFT_ENV="AEGIS Showcase" AEGIS_RECORD=1     # recording only needed for the film
-python scripts/cyberwave_shift_batch.py runs 10 none allowlist_only cbf_only full
-# an episode that fails to start six times is left out: run the batch again until there are 80 results
-python scripts/build_hall_evidence.py runs evidence.json
-# the film needs clips and recordings that are not in the repository: see docs/film_pipeline.md
-```
+**On the platform.** The same gate runs on live Cyberwave twin state, in front of the preset movements the platform
+accepts, and publishes an alert for each block ([details](docs/v2_results.md#8-platform-demo-the-gate-in-front-of-cyberwaves-preset-movements-2-sessions-about-0016-credits-at-the-sdk-rate)).
+Read it as a check of the plumbing: the human is a static twin, the source labels are set by the demo script, and the
+Go2's joint stream showed no motion even though the platform reported the action completed. Movement intent is evaluated
+along world +x (the robot heading is not read). Cost: about 0.016 credits for two sessions, estimated at the SDK rate.
 
 ## What does not work (read this before believing anything above)
 
@@ -316,8 +276,8 @@ python scripts/build_hall_evidence.py runs evidence.json
 - **Walking on the platform needs a recipe, and the platform's own navigation did not work for us.** In our first
   sessions (MuJoCo backend, SDK 0.7.6) navigation requests were rejected (11 of 11) and a preset movement produced no
   base displacement. The platform runs above work because the locomotion policy is attached first and velocity commands
-  are sent one by one; `navigation.goto` is accepted ("queued") but the robot did not move. The local study remains the
-  main walking study.
+  are sent one by one; `navigation.goto` is accepted ("queued") but the robot did not move. The local study
+  ([docs/local_study.md](docs/local_study.md)) has the longer walking ablations.
   Isaac Sim attempts were refused by the platform for lack of GPU capacity (retried on 2026-12-20, same answer); no simulation started (actual billing unverified).
 - **The humans are scripted.** The walking humans follow paths we wrote; the platform human twin does not move.
 - **Small and local.** Two open models, one prompt design, simulated physics. Nothing here certifies real hardware.
@@ -337,7 +297,7 @@ git -C /tmp/menagerie sparse-checkout set unitree_go2 franka_fr3
 mkdir -p assets && cp -R /tmp/menagerie/unitree_go2 /tmp/menagerie/franka_fr3 assets/
 cp /tmp/menagerie/LICENSE assets/MENAGERIE_LICENSE
 
-pytest -q                       # fresh clone: 102 passed, 1 skipped, 4 expected failures (xfail) with pyobjc-framework-Vision installed on macOS (the skipped test needs the optional cyberwave SDK; 103 passed with it; without Vision two v1 OCR tests are skipped)
+pytest -q                       # fresh clone: 110 passed, 1 skipped, 4 expected failures (xfail) with pyobjc-framework-Vision installed on macOS (the skipped test needs the optional cyberwave SDK; 111 passed with it; without Vision two v1 OCR tests are skipped)
 ```
 
 The OCR is Apple Vision on macOS. Without it, the code falls back to Tesseract or to a yellow-pixel detector, and
@@ -345,7 +305,7 @@ two older v1 tests (`tests/test_mujoco_court.py`: sign reading and the occluder 
 `pyobjc-framework-Vision`** (before the skip they failed on a Mac without it, checked on a fresh clone). The camera-channel
 tests skip themselves when no OCR is available. All camera-channel numbers in this README were measured with Apple Vision.
 
-Each experiment script takes an output file and a number of seeds. The numbers in this README use 20
+Each experiment script takes an output file and a number of seeds. The numbers of the local study use 20
 seeds for the ablation, the camera evaluation and the attack evaluation, and 16 for the held-out check;
 a run with 1 seed is a quick smoke test.
 
@@ -361,9 +321,12 @@ capped and stops its simulation.
 
 ### The film
 
-The current film (about 160 s, `scripts/render_film_v13.py`, music added by `scripts/make_film_audio_v11.py`) shows the
-platform viewer during a separate demonstration run, both shifts with and without the checks (top views re-rendered from
-the logged positions, next to the recorded front camera), the gate and the 80-episode table.
+The current film (about 101 s, `scripts/render_film_v17.py`, sound by `scripts/make_film_audio_v17.py`) is narrated by a
+synthetic voice (Google Gemini TTS). It shows the platform viewer, shift A with and without the checks (top views
+re-rendered from the logged positions, next to the recorded front camera), a filmed run of the gate on the platform's
+control agent ([log](docs/evidence/cyberwave_gate_film_2026-12-23.json): S2 confirmed, two hostile orders refused, no
+move planned for S3; a separate run from the live run above, filmed before check 3), the 80-episode table, the check 3
+probe and a closing card with the limits.
 
 The earlier platform film (about 160 s, `scripts/render_film_v11.py`) shows the extended scenario recorded on the Cyberwave platform:
 the map, the two checks, both shifts with and without checks, the table of the 22-episode series and the limits. The four
@@ -385,43 +348,22 @@ computed from the replays or read from the evidence files, except a few typed in
   downloaded by `scripts/fetch_worker_asset.py` and `scripts/fetch_scene_assets.py`.
 - Showcase scene: 18 models and 2 concrete textures from [Poly Haven](https://polyhaven.com) (CC0), downloaded by
   `scripts/fetch_scene_assets.py`, which lists them by name.
-- Film sound (the earlier films used both; the platform films v11 to v13 use only the music): a CC0 effects pack from OpenGameArt and the track "Brain Dance" by Kevin MacLeod
+- Film sound (the earlier films used both; the platform films v11 onwards use the music, v17 with synthesized stamp thuds): a CC0 effects pack from OpenGameArt and the track "Brain Dance" by Kevin MacLeod
   ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); credit it wherever the film is shown), downloaded by `scripts/fetch_audio_assets.py`.
 - Film textures: the floor, cabinet door and notice-plate bases in [film_assets_v7/](film_assets_v7/) were
   generated with an AI image generator from prompts asking for blank, text-free surfaces. All lettering is
-  drawn afterwards by script. Typeface: IBM Plex (SIL OFL).
+  drawn afterwards by script. Typeface of the earlier films: IBM Plex (SIL OFL); v17 draws with the Courier New and DIN
+  Condensed fonts installed with macOS.
 
 ## Earlier baseline (v1)
 
 The first version, a 3-vendor emergency-response cell with a rule-based shield and a 50-seed worst-case counterfactual,
 is described in the v1 documents (its development history is not published). Its numbers are in [docs/BENCHMARK.md](docs/BENCHMARK.md) and
-[ARCHITECTURE.md](ARCHITECTURE.md); they are not repeated here.
-
----
-
-## Commands of the v1 baseline
-
-These `make` targets belong to the earlier v1 baseline (`mujoco_court.py`: a rule-based reading of a rendered sign
-through OCR, and a Franka FR3 arm that presses a breaker button). v2 has no arm. Use the same virtual
-environment and the Menagerie assets from "Reproduce" above. `make video` also needs `ffmpeg` and Chrome/Chromium.
-
-```bash
-make verify      # ruff, mypy, pytest, negative controls, Cyberwave SDK contract checks (offline)
-make benchmark   # 3 rows x 50 seeds of the v1 3D benchmark
-make video       # the v1 submission videos and README media
-make dashboard   # offline HTML dashboard
-```
-
----
+[ARCHITECTURE.md](ARCHITECTURE.md); they are not repeated here. Its commands are in
+[docs/local_study.md](docs/local_study.md#commands-of-the-v1-baseline).
 
 ## Limitations
 
 - No physical safety certification: simulation results say nothing about real hardware, terrain or people.
 - Credits: the actual platform bill is not observable from the SDK; check the Cyberwave dashboard.
 - The v1 files (`docs/BENCHMARK.md`, the media and the video targets in the Makefile) describe the earlier baseline.
-
-![v1 benchmark: three rows](media/benchmark_chart.png)
-![v1 court preview](media/court_preview.gif)
-![v1 side by side: attack with and without the shield](media/side_by_side_attack.png)
-
-The three images above belong to the v1 baseline (3D MuJoCo court benchmark), produced by `make video`; they are not results of the v2 study.
