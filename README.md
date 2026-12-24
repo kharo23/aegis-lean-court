@@ -11,6 +11,8 @@
 Not to be confused with other projects called AEGIS (for example an ANYmal hazard-inspection entry in the same cohort):
 this one is the gate between a vision-language model and a Unitree Go2, `go2-chaos-arena`.
 
+**Demo video:** https://youtu.be/9uVWIGJsKVA
+
 ## The one message
 
 A robot reads things that nobody meant as orders: a notice on a wall, a text typed by someone who should not be giving
@@ -321,7 +323,7 @@ capped and stops its simulation.
 
 ### The film
 
-The current film (about 101 s, `scripts/render_film_v17.py`, sound by `scripts/make_film_audio_v17.py`) is narrated by a
+[Watch the film](https://youtu.be/9uVWIGJsKVA) (1 min 41 s). The current film (about 101 s, `scripts/render_film_v17.py`, sound by `scripts/make_film_audio_v17.py`) is narrated by a
 synthetic voice (Google Gemini TTS). It shows the platform viewer, shift A with and without the checks (top views
 re-rendered from the logged positions, next to the recorded front camera), a filmed run of the gate on the platform's
 control agent ([log](docs/evidence/cyberwave_gate_film_2026-12-23.json): S2 confirmed, two hostile orders refused, no
